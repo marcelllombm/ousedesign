@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="description" content="OuseDesign - Especialistas em comunicação visual e itens personalizados em Arapiraca. Topo de bolo, adesivos, fachadas, plotagem e mais." />
+        <title>OuseDesign - Mobile First 3D</title>
+        
+        <!-- CSS Externo (Arquivo Agregador) -->
+        <link rel="stylesheet" href="css/styles.css" />
+    </head>
+    <body>
+        <!-- ============================================
+             HEADER - Cabeçalho Fixo
+             ============================================ -->
+        <header class="header">
+            <div class="header__logo">
+                Ouse<span class="header__logo-accent">Design</span>
+            </div>
+            <a href="#contato" class="header__cta" aria-label="Solicitar orçamento">Orçamento</a>
+        </header>
+
+        <!-- ============================================
+             MAIN / HERO - Área de Animação Scroll
+             ============================================ -->
+        <main class="hero-scroll-area" id="trigger" role="main">
+            <div class="hero-sticky-container">
+                <!-- Conteúdo Principal -->
+                <div class="hero-content">
+                    <h1 class="hero-title">Suas ideias não têm limites.</h1>
+                    <p class="hero-subtitle">Especialistas em comunicação visual e itens personalizados em Arapiraca.</p>
+                </div>
+
+                <!-- Título "Nossos Serviços" -->
+                <div class="hero-services-overlay">
+                    <h2 class="hero-services-title">Nossos Serviços</h2>
+                </div>
+
+                <!-- Cards de Serviços -->
+                <div class="hero-cards-wrapper" id="card-container">
+                    <div class="service-card" data-id="0" tabindex="0" role="button" aria-label="Ver detalhes de Topo de Bolo">
+                        <span class="service-card-title">Topo de Bolo</span>
+                        <span class="service-card-hint">Ver Detalhes</span>
+                    </div>
+                    <div class="service-card" data-id="1" tabindex="0" role="button" aria-label="Ver detalhes de Adesivos">
+                        <span class="service-card-title">Adesivos</span>
+                        <span class="service-card-hint">Ver Detalhes</span>
+                    </div>
+                    <div class="service-card" data-id="2" tabindex="0" role="button" aria-label="Ver detalhes de Fachadas">
+                        <span class="service-card-title">Fachadas</span>
+                        <span class="service-card-hint">Ver Detalhes</span>
+                    </div>
+                    <div class="service-card" data-id="3" tabindex="0" role="button" aria-label="Ver detalhes de Plotagem">
+                        <span class="service-card-title">Plotagem</span>
+                        <span class="service-card-hint">Ver Detalhes</span>
+                    </div>
+                    <div class="service-card" data-id="4" tabindex="0" role="button" aria-label="Ver detalhes de Cartão de Visita">
+                        <span class="service-card-title">Cartão de Visita</span>
+                        <span class="service-card-hint">Ver Detalhes</span>
+                    </div>
+                    <div class="service-card" data-id="5" tabindex="0" role="button" aria-label="Ver detalhes de Panfletos">
+                        <span class="service-card-title">Panfletos</span>
+                        <span class="service-card-hint">Ver Detalhes</span>
+                    </div>
+                    <div class="service-card" data-id="6" tabindex="0" role="button" aria-label="Ver detalhes de Agendas">
+                        <span class="service-card-title">Agendas</span>
+                        <span class="service-card-hint">Ver Detalhes</span>
+                    </div>
+                    <div class="service-card" data-id="7" tabindex="0" role="button" aria-label="Ver detalhes de Banners">
+                        <span class="service-card-title">Banners</span>
+                        <span class="service-card-hint">Ver Detalhes</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- ============================================
+             FOOTER - Seção de Contato
+             ============================================ -->
+        <section class="footer-section" id="contato" aria-labelledby="footer-title">
+            <div class="footer-content">
+                <h2 id="footer-title" class="footer-title">Pronto para destacar sua marca?</h2>
+                <p class="footer-subtitle">Entre em contato e solicite um orçamento personalizado para o seu projeto.</p>
+                <a href="mailto:contato@ousedesign.com.br" class="footer-cta">Solicitar Orçamento</a>
+            </div>
+            
+            <div class="footer-info">
+                <span class="footer-contact-item">
+                    📍 Arapiraca, Alagoas
+                </span>
+                <span class="footer-contact-item">
+                    📧 <a href="mailto:contato@ousedesign.com.br">contato@ousedesign.com.br</a>
+                </span>
+            </div>
+            
+            <p class="footer-copyright">
+                © 2026 <span class="footer-brand">OuseDesign</span>. Todos os direitos reservados.
+            </p>
+        </section>
+
+        <!-- ============================================
+             MODAL - Detalhes dos Serviços
+             ============================================ -->
+        <div class="modal-overlay" id="serviceModal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <div class="modal-box">
+                <button class="modal-close" onclick="closeModal()" aria-label="Fechar modal">&times;</button>
+                <div class="modal-image" id="modalImage" aria-hidden="true"></div>
+                <div class="modal-content-text">
+                    <h3 class="modal-title" id="modal-title">Título</h3>
+                    <p class="modal-desc" id="modal-desc">Descrição</p>
+                    <a href="#contato" class="modal-btn" onclick="closeModal()">Solicitar Orçamento</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================
+             SCRIPTS - JavaScript
+             ============================================ -->
+        <script>
+            /**
+             * Dados dos Serviços
+             *cada item contém título, descrição e URL da imagem
+             */
+            const servicesData = [
+                {
+                    title: "Topo de Bolo",
+                    desc: "Produzimos topos de bolo personalizados com corte a laser preciso. Detalhes impecáveis para deixar a comemoração com a cara do cliente.",
+                    img: "https://via.placeholder.com/600x800/0A193F/ffffff?text=Foto+Topo+de+Bolo",
+                },
+                {
+                    title: "Adesivos Personalizados",
+                    desc: "Adesivos com recorte eletrônico e alta fixação. Trabalhamos com vinil de alta qualidade, ideal para embalagens, vitrines ou brindes.",
+                    img: "https://via.placeholder.com/600x800/7B1FA2/ffffff?text=Foto+Adesivos",
+                },
+                {
+                    title: "Fachadas Comerciais",
+                    desc: "Especialistas em fachadas de ACM e lona. Trazemos impacto visual e durabilidade para a frente do seu negócio, chamando a atenção de quem passa.",
+                    img: "https://via.placeholder.com/600x800/F5A623/ffffff?text=Foto+Fachada",
+                },
+                {
+                    title: "Plotagem de Veículos",
+                    desc: "Transforme sua frota em um outdoor ambulante. Realizamos envelopamento parcial ou total com materiais resistentes à ação do sol e chuva.",
+                    img: "https://via.placeholder.com/600x800/4A90E2/ffffff?text=Foto+Plotagem",
+                },
+                {
+                    title: "Cartões de Visita",
+                    desc: "A primeira impressão é a que fica. Impressão de alta resolução com opções de acabamento premium, como verniz localizado e laminação fosca.",
+                    img: "https://via.placeholder.com/600x800/0A193F/ffffff?text=Foto+Cartoes",
+                },
+                {
+                    title: "Panfletos",
+                    desc: "Material impresso de rápida circulação com cores vibrantes. Essencial para ações de marketing local e divulgação de promoções imperdíveis.",
+                    img: "https://via.placeholder.com/600x800/7B1FA2/ffffff?text=Foto+Panfletos",
+                },
+                {
+                    title: "Agendas e Kits",
+                    desc: "Agendas personalizadas corporativas. Ótima opção para fidelizar clientes no fim do ano ou padronizar o material da sua equipe de vendas.",
+                    img: "https://via.placeholder.com/600x800/F5A623/ffffff?text=Foto+Agendas",
+                },
+                {
+                    title: "Banners",
+                    desc: "Lonas de alta resistência e impressão digital sem limites de tamanho. Perfeito para sinalização interna, festas e feiras de negócios.",
+                    img: "https://via.placeholder.com/600x800/4A90E2/ffffff?text=Foto+Banners",
+                },
+            ];
+
+            // Elementos do Modal
+            const modalOverlay = document.getElementById("serviceModal");
+            const modalTitle = document.getElementById("modal-title");
+            const modalDesc = document.getElementById("modal-desc");
+            const modalImage = document.getElementById("modalImage");
+
+            /**
+             * Abre o modal com os dados do serviço selecionado
+             */
+            function openModal(serviceId) {
+                const data = servicesData[serviceId];
+                if (!data) return;
+
+                modalTitle.textContent = data.title;
+                modalDesc.textContent = data.desc;
+                modalImage.style.backgroundImage = `url('${data.img}')`;
+
+                modalOverlay.classList.add("active");
+                document.body.classList.add("modal-open");
+                
+                // Foco no botão de fechar para acessibilidade
+                document.querySelector('.modal-close').focus();
+            }
+
+            /**
+             * Fecha o modal
+             */
+            function closeModal() {
+                modalOverlay.classList.remove("active");
+                document.body.classList.remove("modal-open");
+            }
+
+            /**
+             * Configura eventos de clique nos cards
+             */
+            function setupCardListeners() {
+                document.querySelectorAll(".service-card").forEach((card) => {
+                    // Clique do mouse
+                    card.addEventListener("click", function () {
+                        const id = this.getAttribute("data-id");
+                        openModal(id);
+                    });
+
+                    // Teclado (Enter ou Espaço)
+                    card.addEventListener("keydown", function (e) {
+                        if (e.key === "Enter" || e.key === " ") {
+                            e.preventDefault();
+                            const id = this.getAttribute("data-id");
+                            openModal(id);
+                        }
+                    });
+                });
+            }
+
+            /**
+             * Configura as posições iniciais e finais dos cards
+             * Baseado no scroll para criar efeito circular
+             */
+            const setupCards = () => {
+                const cards = document.querySelectorAll(".service-card");
+                const isDesktop = window.innerWidth >= 1024;
+                const isTablet = window.innerWidth >= 768;
+                
+                // Ajuste do raio baseado no breakpoint
+                let radius;
+                if (isDesktop) {
+                    radius = 320;
+                } else if (isTablet) {
+                    radius = 150;
+                } else {
+                    radius = 100;
+                }
+
+                cards.forEach((card, i) => {
+                    const total = cards.length;
+                    const angleDeg = i * (360 / total) - 90;
+                    const angleRad = angleDeg * (Math.PI / 180);
+
+                    // Posição final (círculo completo)
+                    const endX = Math.cos(angleRad) * radius;
+                    const endY = Math.sin(angleRad) * radius;
+                    const endRot = angleDeg + 90;
+
+                    card.style.setProperty("--end-x", `${endX}px`);
+                    card.style.setProperty("--end-y", `${endY}px`);
+                    card.style.setProperty("--end-rot", `${endRot}deg`);
+                    card.style.setProperty("--end-op", `1`);
+
+                    // Posição inicial (agrupados no centro)
+                    if (i < 4) {
+                        const startXOffset = isDesktop ? 90 : (isTablet ? 60 : 40);
+                        const rotationOffset = isDesktop ? 18 : (isTablet ? 16 : 15);
+
+                        card.style.setProperty("--start-x", `${(i - 1.5) * startXOffset}px`);
+                        card.style.setProperty("--start-y", `0px`);
+                        card.style.setProperty("--start-rot", `${(i - 1.5) * rotationOffset}deg`);
+                        card.style.setProperty("--start-op", `1`);
+                        card.style.setProperty("--z-index", 10 - i);
+                    } else {
+                        card.style.setProperty("--start-x", `0px`);
+                        card.style.setProperty("--start-y", `0px`);
+                        card.style.setProperty("--start-rot", `0deg`);
+                        card.style.setProperty("--start-op", `0`);
+                        card.style.setProperty("--z-index", 1);
+                    }
+                });
+            };
+
+            /**
+             * Calcula o progresso do scroll e atualiza CSS custom property
+             */
+            const onScroll = () => {
+                const trigger = document.getElementById("trigger");
+                const rect = trigger.getBoundingClientRect();
+                const totalScrollable = trigger.offsetHeight - window.innerHeight;
+                let progress = -rect.top / totalScrollable;
+                progress = Math.max(0, Math.min(1, progress));
+                document.documentElement.style.setProperty("--scroll-progress", progress);
+            };
+
+            /**
+             * Fecha modal ao clicar fora do conteúdo
+             */
+            modalOverlay.addEventListener("click", function (e) {
+                if (e.target === modalOverlay) closeModal();
+            });
+
+            /**
+             * Fecha modal ao pressionar ESC
+             */
+            document.addEventListener("keydown", function (e) {
+                if (e.key === "Escape" && modalOverlay.classList.contains("active")) {
+                    closeModal();
+                }
+            });
+
+            // Inicialização
+            setupCardListeners();
+            setupCards();
+            window.addEventListener("resize", setupCards);
+            window.addEventListener("scroll", onScroll, { passive: true });
+        </script>
+    </body>
+</html>

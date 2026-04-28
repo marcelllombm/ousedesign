@@ -1,0 +1,134 @@
+/* =====================================================
+   HEADER - Cabeçalho Fixo com Logo e CTA
+   Mobile First Approach
+   ===================================================== */
+
+/* =====================================================
+   1. ESTRUTURA BASE (Mobile)
+   ===================================================== */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: var(--z-header);
+    box-shadow: var(--shadow-sm);
+}
+
+/* =====================================================
+   2. LOGO
+   ===================================================== */
+.header__logo {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--color-navy);
+    letter-spacing: -0.02em;
+}
+
+.header__logo-accent {
+    color: var(--color-orange);
+}
+
+/* =====================================================
+   3. BOTÃO CTA
+   ===================================================== */
+.header__cta {
+    background: var(--color-navy);
+    color: var(--text-white);
+    padding: 8px 20px;
+    border-radius: var(--radius-xl);
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: 
+        background var(--transition-base),
+        transform var(--transition-fast),
+        box-shadow var(--transition-base);
+    cursor: pointer;
+    border: none;
+}
+
+.header__cta:hover {
+    background: #152a5a;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(10, 25, 63, 0.3);
+}
+
+.header__cta:focus {
+    outline: 2px solid var(--color-orange);
+    outline-offset: 2px;
+}
+
+.header__cta:active {
+    transform: translateY(0);
+}
+
+/* =====================================================
+   4. RESPONSIVIDADE
+   ===================================================== */
+
+/* Mobile L: 375px+ */
+@media (min-width: 375px) {
+    .header__logo {
+        font-size: 1.4rem;
+    }
+
+    .header__cta {
+        padding: 9px 22px;
+        font-size: 0.95rem;
+    }
+}
+
+/* Tablet: 768px+ */
+@media (min-width: 768px) {
+    .header {
+        padding: 18px 5%;
+    }
+
+    .header__logo {
+        font-size: 1.5rem;
+    }
+
+    .header__cta {
+        padding: 10px 25px;
+        font-size: 1rem;
+    }
+}
+
+/* Laptop: 1024px+ */
+@media (min-width: 1024px) {
+    .header {
+        padding: 20px 5%;
+    }
+
+    .header__logo {
+        font-size: 1.5rem;
+    }
+
+    .header__cta {
+        padding: 12px 30px;
+        font-size: 1rem;
+    }
+}
+
+/* Desktop: 1440px+ */
+@media (min-width: 1440px) {
+    .header {
+        padding: 22px 5%;
+    }
+
+    .header__logo {
+        font-size: 1.6rem;
+    }
+
+    .header__cta {
+        padding: 14px 35px;
+        font-size: 1.05rem;
+    }
+}
