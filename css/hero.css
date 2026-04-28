@@ -34,7 +34,7 @@
     z-index: 5;
     opacity: calc(1 - (var(--scroll-progress) * 3));
     transform: translate3d(0, calc(var(--scroll-progress) * -50px), 0);
-    transition: 
+    transition:
         opacity var(--transition-slow),
         transform var(--transition-slow);
 }
@@ -45,12 +45,14 @@
     line-height: 1.2;
     margin-bottom: 15px;
     letter-spacing: -0.02em;
+    text-align: left;
 }
 
 .hero-subtitle {
     font-size: 1rem;
     color: var(--text-secondary);
     line-height: 1.5;
+    text-align: left;
 }
 
 /* =====================================================
@@ -109,11 +111,11 @@
     font-weight: 700;
     font-size: 0.85rem;
     cursor: pointer;
-    transition: 
+    transition:
         box-shadow var(--transition-base),
         border-color var(--transition-base),
         transform var(--transition-base);
-    
+
     /* Transform 3D para performance */
     transform: translate3d(
             calc(-50% + var(--start-x) + (var(--end-x) - var(--start-x)) * var(--scroll-progress)),
