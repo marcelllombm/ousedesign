@@ -41,11 +41,16 @@
 
 .hero-title {
     font-size: 2.2rem;
-    color: var(--color-navy);
+    color: var(--text-white);
     line-height: 1.2;
     margin-bottom: 15px;
     letter-spacing: -0.02em;
     text-align: left;
+}
+
+.hero-title-accent {
+    color: #2C184E;
+    text-shadow: 0 2px 4px rgba(44, 24, 78, 0.3);
 }
 
 .hero-subtitle {
