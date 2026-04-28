@@ -46,6 +46,7 @@
     margin-bottom: 15px;
     letter-spacing: -0.02em;
     text-align: left;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
 }
 
 .hero-title-accent {
