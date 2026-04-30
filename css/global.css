@@ -32,6 +32,10 @@ body.modal-open {
     overflow: hidden;
 }
 
+body.menu-open {
+    overflow: hidden;
+}
+
 /* =====================================================
    2. VARIÁVEIS DE CORES (CSS Custom Properties)
    ===================================================== */

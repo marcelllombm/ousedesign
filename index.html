@@ -14,12 +14,51 @@
     </head>
     <body>
         <!-- ============================================
-             HEADER - Cabeçalho Fixo
+             HEADER - Cabeçalho Fixo com Navegação
              ============================================ -->
         <header class="header">
+            <!-- Botão Hambúrguer (Mobile) -->
+            <button
+                class="header__menu-toggle"
+                aria-label="Abrir menu"
+                aria-expanded="false"
+                aria-controls="navOverlay"
+            >
+                <span class="header__menu-toggle-line"></span>
+                <span class="header__menu-toggle-line"></span>
+                <span class="header__menu-toggle-line"></span>
+            </button>
+
+            <!-- Logo Centralizado -->
             <div class="header__logo">Ouse<span class="header__logo-accent">Design</span></div>
+
+            <!-- Navegação Desktop (visível apenas em 1024px+) -->
+            <nav class="header__nav-desktop" aria-label="Navegação principal">
+                <ul class="header__nav-list-desktop">
+                    <li><a href="#servicos" class="header__nav-link">Nossos Serviços</a></li>
+                    <li><a href="#depoimentos" class="header__nav-link">Depoimentos</a></li>
+                    <li><a href="#contato" class="header__nav-link">Fale Conosco</a></li>
+                </ul>
+            </nav>
+
+            <!-- CTA à Direita -->
             <a href="#contato" class="header__cta" aria-label="Solicitar orçamento">Orçamento</a>
         </header>
+
+        <!-- Overlay de Navegação Mobile -->
+        <nav
+            class="header__nav-overlay"
+            id="navOverlay"
+            role="navigation"
+            aria-label="Menu de navegação mobile"
+            aria-hidden="true"
+        >
+            <ul class="header__nav-list-overlay">
+                <li><a href="#servicos" class="header__nav-overlay-link">Nossos Serviços</a></li>
+                <li><a href="#depoimentos" class="header__nav-overlay-link">Depoimentos</a></li>
+                <li><a href="#contato" class="header__nav-overlay-link">Fale Conosco</a></li>
+            </ul>
+        </nav>
 
         <!-- ============================================
              MAIN / HERO - Área de Animação Scroll
@@ -42,7 +81,7 @@
                 </div>
 
                 <!-- Título "Nossos Serviços" -->
-                <div class="hero-services-overlay">
+                <div class="hero-services-overlay" id="servicos">
                     <h2 class="hero-services-title">Nossos Serviços</h2>
                 </div>
 
@@ -131,6 +170,29 @@
                 </div>
             </div>
         </main>
+
+        <!-- ============================================
+             DEPOIMENTOS - Seção de Depoimentos
+             ============================================ -->
+        <section class="testimonials-section" id="depoimentos" aria-labelledby="testimonials-title">
+            <div class="container">
+                <h2 id="testimonials-title" class="testimonials-title">O que nossos clientes dizem</h2>
+                <div class="testimonials-grid">
+                    <article class="testimonial-card">
+                        <p class="testimonial-text">"Trabalho impecável! A fachada da minha loja ficou incrível. Superou todas as expectativas."</p>
+                        <span class="testimonial-author">— Maria Silva, Loja Bella Moda</span>
+                    </article>
+                    <article class="testimonial-card">
+                        <p class="testimonial-text">"Os adesivos personalizados para minha frota ficaram perfeitos. Qualidade e prazo excelentes!"</p>
+                        <span class="testimonial-author">— João Santos, Transportadora Rápida</span>
+                    </article>
+                    <article class="testimonial-card">
+                        <p class="testimonial-text">"Encomendei os topos de bolo para a festa da minha filha e ficaram maravilhosos. Recomendo demais!"</p>
+                        <span class="testimonial-author">— Ana Oliveira, Festa da Sofia</span>
+                    </article>
+                </div>
+            </div>
+        </section>
 
         <!-- ============================================
              FOOTER - Seção de Contato
@@ -363,6 +425,107 @@
             setupCards();
             window.addEventListener("resize", setupCards);
             window.addEventListener("scroll", onScroll, { passive: true });
+
+            // ============================================
+            // MENU MOBILE - Toggle, Focus Trap, ESC
+            // ============================================
+            const menuToggle = document.querySelector(".header__menu-toggle");
+            const navOverlay = document.getElementById("navOverlay");
+            const overlayLinks = document.querySelectorAll(".header__nav-overlay-link");
+
+            /**
+             * Abre o menu mobile
+             */
+            function openMenu() {
+                navOverlay.classList.add("active");
+                menuToggle.classList.add("open");
+                menuToggle.setAttribute("aria-expanded", "true");
+                menuToggle.setAttribute("aria-label", "Fechar menu");
+                navOverlay.setAttribute("aria-hidden", "false");
+                document.body.classList.add("menu-open");
+
+                // Focus no primeiro link
+                setTimeout(() => {
+                    overlayLinks[0]?.focus();
+                }, 300);
+            }
+
+            /**
+             * Fecha o menu mobile
+             */
+            function closeMenu() {
+                navOverlay.classList.remove("active");
+                menuToggle.classList.remove("open");
+                menuToggle.setAttribute("aria-expanded", "false");
+                menuToggle.setAttribute("aria-label", "Abrir menu");
+                navOverlay.setAttribute("aria-hidden", "true");
+                document.body.classList.remove("menu-open");
+
+                // Retorna o foco ao botão
+                menuToggle.focus();
+            }
+
+            /**
+             * Toggle do menu
+             */
+            menuToggle.addEventListener("click", function () {
+                const isOpen = navOverlay.classList.contains("active");
+                if (isOpen) {
+                    closeMenu();
+                } else {
+                    openMenu();
+                }
+            });
+
+            /**
+             * Fecha menu ao clicar em um link
+             */
+            overlayLinks.forEach((link) => {
+                link.addEventListener("click", closeMenu);
+            });
+
+            /**
+             * Fecha menu ao clicar no overlay (fora da lista)
+             */
+            navOverlay.addEventListener("click", function (e) {
+                if (e.target === navOverlay) {
+                    closeMenu();
+                }
+            });
+
+            /**
+             * Fecha menu ao pressionar ESC
+             */
+            document.addEventListener("keydown", function (e) {
+                if (e.key === "Escape" && navOverlay.classList.contains("active")) {
+                    closeMenu();
+                }
+            });
+
+            /**
+             * Focus trap no overlay
+             */
+            navOverlay.addEventListener("keydown", function (e) {
+                if (e.key !== "Tab") return;
+
+                const focusableElements = Array.from(overlayLinks);
+                const firstElement = focusableElements[0];
+                const lastElement = focusableElements[focusableElements.length - 1];
+
+                if (e.shiftKey) {
+                    // Shift + Tab: se estiver no primeiro, vai para o último
+                    if (document.activeElement === firstElement) {
+                        e.preventDefault();
+                        lastElement.focus();
+                    }
+                } else {
+                    // Tab: se estiver no último, vai para o primeiro
+                    if (document.activeElement === lastElement) {
+                        e.preventDefault();
+                        firstElement.focus();
+                    }
+                }
+            });
         </script>
     </body>
 </html>

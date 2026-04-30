@@ -1,0 +1,144 @@
+/* =====================================================
+   TESTIMONIALS - Seção de Depoimentos
+   Mobile First Approach
+   ===================================================== */
+
+/* =====================================================
+   1. ESTRUTURA BASE (Mobile)
+   ===================================================== */
+.testimonials-section {
+    padding: 80px 5% 60px;
+    background: linear-gradient(180deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+}
+
+.testimonials-title {
+    font-size: 1.8rem;
+    text-align: center;
+    margin-bottom: 40px;
+    color: var(--color-navy);
+}
+
+.testimonials-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.testimonial-card {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border-radius: var(--radius-lg);
+    padding: 28px 24px;
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.testimonial-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+}
+
+.testimonial-text {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    margin-bottom: 16px;
+    font-style: italic;
+}
+
+.testimonial-text::before {
+    content: "\201C";
+    font-size: 2rem;
+    color: var(--color-orange);
+    line-height: 0;
+    vertical-align: -0.4em;
+    margin-right: 4px;
+}
+
+.testimonial-author {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-navy);
+}
+
+/* =====================================================
+   2. RESPONSIVIDADE
+   ===================================================== */
+
+/* Mobile L: 375px+ */
+@media (min-width: 375px) {
+    .testimonials-title {
+        font-size: 2rem;
+    }
+
+    .testimonial-card {
+        padding: 32px 28px;
+    }
+}
+
+/* Tablet: 768px+ */
+@media (min-width: 768px) {
+    .testimonials-section {
+        padding: 100px 5% 80px;
+    }
+
+    .testimonials-title {
+        font-size: 2.2rem;
+        margin-bottom: 48px;
+    }
+
+    .testimonials-grid {
+        gap: 28px;
+    }
+
+    .testimonial-text {
+        font-size: 1.05rem;
+    }
+}
+
+/* Laptop: 1024px+ */
+@media (min-width: 1024px) {
+    .testimonials-section {
+        padding: 120px 5% 100px;
+    }
+
+    .testimonials-title {
+        font-size: 2.5rem;
+        margin-bottom: 56px;
+    }
+
+    .testimonials-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 32px;
+    }
+
+    .testimonial-card {
+        padding: 36px 32px;
+    }
+}
+
+/* Desktop: 1440px+ */
+@media (min-width: 1440px) {
+    .testimonials-section {
+        padding: 140px 5% 120px;
+    }
+
+    .testimonials-title {
+        font-size: 2.8rem;
+        margin-bottom: 64px;
+    }
+
+    .testimonials-grid {
+        gap: 40px;
+    }
+
+    .testimonial-card {
+        padding: 40px 36px;
+    }
+
+    .testimonial-text {
+        font-size: 1.1rem;
+    }
+}
