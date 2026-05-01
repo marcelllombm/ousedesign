@@ -1,0 +1,163 @@
+/**
+ * main.js - Lógica Global de Interatividade
+ * Menu mobile, modal e eventos compartilhados
+ */
+
+// ============================================
+// MODAL - Detalhes dos Serviços
+// ============================================
+const modalOverlay = document.getElementById("serviceModal");
+const modalTitle = document.getElementById("modal-title");
+const modalDesc = document.getElementById("modal-desc");
+const modalImage = document.getElementById("modalImage");
+
+/**
+ * Abre o modal com os dados do serviço selecionado
+ */
+function openModal(serviceId) {
+    const data = servicesData[serviceId];
+    if (!data) return;
+
+    modalTitle.textContent = data.title;
+    modalDesc.textContent = data.desc;
+    modalImage.style.backgroundImage = `url('${data.img}')`;
+
+    modalOverlay.classList.add("active");
+    document.body.classList.add("modal-open");
+
+    // Foco no botão de fechar para acessibilidade
+    document.querySelector(".modal-close").focus();
+}
+
+/**
+ * Fecha o modal
+ */
+function closeModal() {
+    modalOverlay.classList.remove("active");
+    document.body.classList.remove("modal-open");
+}
+
+/**
+ * Fecha modal ao clicar fora do conteúdo
+ */
+if (modalOverlay) {
+    modalOverlay.addEventListener("click", function (e) {
+        if (e.target === modalOverlay) closeModal();
+    });
+}
+
+/**
+ * Fecha modal ao pressionar ESC
+ */
+document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && modalOverlay && modalOverlay.classList.contains("active")) {
+        closeModal();
+    }
+});
+
+// ============================================
+// MENU MOBILE - Toggle, Focus Trap, ESC
+// ============================================
+const menuToggle = document.querySelector(".header__menu-toggle");
+const navOverlay = document.getElementById("navOverlay");
+const overlayLinks = document.querySelectorAll(".header__nav-overlay-link");
+
+/**
+ * Abre o menu mobile
+ */
+function openMenu() {
+    navOverlay.classList.add("active");
+    menuToggle.classList.add("open");
+    menuToggle.setAttribute("aria-expanded", "true");
+    menuToggle.setAttribute("aria-label", "Fechar menu");
+    navOverlay.setAttribute("aria-hidden", "false");
+    document.body.classList.add("menu-open");
+
+    // Focus no primeiro link
+    setTimeout(() => {
+        overlayLinks[0]?.focus();
+    }, 300);
+}
+
+/**
+ * Fecha o menu mobile
+ */
+function closeMenu() {
+    navOverlay.classList.remove("active");
+    menuToggle.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Abrir menu");
+    navOverlay.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("menu-open");
+
+    // Retorna o foco ao botão
+    menuToggle.focus();
+}
+
+/**
+ * Toggle do menu
+ */
+if (menuToggle) {
+    menuToggle.addEventListener("click", function () {
+        const isOpen = navOverlay.classList.contains("active");
+        if (isOpen) {
+            closeMenu();
+        } else {
+            openMenu();
+        }
+    });
+}
+
+/**
+ * Fecha menu ao clicar em um link
+ */
+overlayLinks.forEach((link) => {
+    link.addEventListener("click", closeMenu);
+});
+
+/**
+ * Fecha menu ao clicar no overlay (fora da lista)
+ */
+if (navOverlay) {
+    navOverlay.addEventListener("click", function (e) {
+        if (e.target === navOverlay) {
+            closeMenu();
+        }
+    });
+}
+
+/**
+ * Fecha menu ao pressionar ESC
+ */
+document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && navOverlay && navOverlay.classList.contains("active")) {
+        closeMenu();
+    }
+});
+
+/**
+ * Focus trap no overlay
+ */
+if (navOverlay) {
+    navOverlay.addEventListener("keydown", function (e) {
+        if (e.key !== "Tab") return;
+
+        const focusableElements = Array.from(overlayLinks);
+        const firstElement = focusableElements[0];
+        const lastElement = focusableElements[focusableElements.length - 1];
+
+        if (e.shiftKey) {
+            // Shift + Tab: se estiver no primeiro, vai para o último
+            if (document.activeElement === firstElement) {
+                e.preventDefault();
+                lastElement.focus();
+            }
+        } else {
+            // Tab: se estiver no último, vai para o primeiro
+            if (document.activeElement === lastElement) {
+                e.preventDefault();
+                firstElement.focus();
+            }
+        }
+    });
+}

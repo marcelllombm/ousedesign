@@ -11,7 +11,7 @@
     position: relative;
     background: 
         linear-gradient(135deg, rgba(10, 25, 63, 0.7) 0%, rgba(10, 25, 63, 0.4) 100%),
-        url("../img/bg-hero.png") center/cover no-repeat;
+        url("../../assets/img/bg-hero.png") center/cover no-repeat;
 }
 
 .hero-sticky-container {
