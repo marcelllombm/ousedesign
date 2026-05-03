@@ -9,9 +9,6 @@
 .hero-scroll-area {
     height: 250vh;
     position: relative;
-    background: 
-        linear-gradient(135deg, rgba(10, 25, 63, 0.7) 0%, rgba(10, 25, 63, 0.4) 100%),
-        url("../../assets/img/bg-hero.png") center/cover no-repeat;
 }
 
 .hero-sticky-container {
@@ -41,6 +38,15 @@
         transform var(--transition-slow);
 }
 
+.bg-hero {
+    height: 1000px;
+    width: 100%;
+    position: absolute;
+    z-index: 99px;
+    background: url(../../assets/img/bg-hero.png) center center / cover no-repeat;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 80%);
+}
+
 .hero-title {
     font-size: 2.2rem;
     color: var(--text-white);
@@ -52,7 +58,7 @@
 }
 
 .hero-title-accent {
-    color: #2C184E;
+    color: #2c184e;
     text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
 }
 
