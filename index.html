@@ -76,11 +76,6 @@
                             <span class="hero-title-accent">A nossa impressão</span><br />
                             também não.
                         </h1>
-                        <p class="hero-subtitle">
-                            Conheça a OuseDesign: especialistas em itens personalizados para festas, gráfica e impressão
-                            digital completa. Tudo o que você precisa em um só lugar para trazer impacto visual tanto
-                            para suas comemorações quanto para a sua marca.
-                        </p>
                     </div>
                 </div>
 
@@ -88,6 +83,11 @@
                 <div class="bg-services">
                     <div class="hero-services-overlay">
                         <h2 class="hero-services-title" id="servicos">Nossos Serviços</h2>
+                        <p class="hero-subtitle">
+                            Conheça a OuseDesign: especialistas em itens personalizados para festas, gráfica e impressão
+                            digital completa. Tudo o que você precisa em um só lugar para trazer impacto visual tanto
+                            para suas comemorações quanto para a sua marca.
+                        </p>
                     </div>
                 </div>
 
@@ -209,28 +209,101 @@
         </section>
 
         <!-- ============================================
-             FOOTER - Seção de Contato
+             CONTATO - Seção de Formulário
              ============================================ -->
-        <section class="footer-section" id="contato" aria-labelledby="footer-title">
-            <div class="footer-content">
-                <h2 id="footer-title" class="footer-title">Pronto para destacar sua marca?</h2>
-                <p class="footer-subtitle">
-                    Entre em contato e solicite um orçamento personalizado para o seu projeto.
-                </p>
-                <a href="mailto:contato@ousedesign.com.br" class="footer-cta">Solicitar Orçamento</a>
-            </div>
+        <section class="contact-section" id="contato" aria-labelledby="contact-title">
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h2 id="contact-title" class="contact-title">Vamos criar algo incrível juntos?</h2>
+                    <p class="contact-subtitle">
+                        Preencha o formulário e retornaremos seu contato em breve.
+                    </p>
+                    <div class="contact-details">
+                        <div class="contact-detail-item">
+                            <span class="contact-detail-icon">📍</span>
+                            <span>Arapiraca, Alagoas</span>
+                        </div>
+                        <div class="contact-detail-item">
+                            <span class="contact-detail-icon">📧</span>
+                            <a href="mailto:contato@ousedesign.com.br">contato@ousedesign.com.br</a>
+                        </div>
+                    </div>
+                </div>
 
-            <div class="footer-info">
-                <span class="footer-contact-item"> 📍 Arapiraca, Alagoas </span>
-                <span class="footer-contact-item">
-                    📧 <a href="mailto:contato@ousedesign.com.br">contato@ousedesign.com.br</a>
-                </span>
+                <form class="contact-form" action="#" method="POST">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="nome" class="form-label">Nome</label>
+                            <input
+                                type="text"
+                                id="nome"
+                                name="nome"
+                                class="form-input"
+                                placeholder="Seu nome completo"
+                                required
+                            />
+                        </div>
+                        <div class="form-group">
+                            <label for="telefone" class="form-label">Telefone</label>
+                            <input
+                                type="tel"
+                                id="telefone"
+                                name="telefone"
+                                class="form-input"
+                                placeholder="(00) 00000-0000"
+                            />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="email" class="form-label">E-mail</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            class="form-input"
+                            placeholder="seu@email.com"
+                            required
+                        />
+                    </div>
+                    <div class="form-group">
+                        <label for="servico" class="form-label">Serviço de Interesse</label>
+                        <select id="servico" name="servico" class="form-input form-select">
+                            <option value="">Selecione um serviço</option>
+                            <option value="topo-bolo">Topo de Bolo</option>
+                            <option value="adesivos">Adesivos</option>
+                            <option value="fachadas">Fachadas</option>
+                            <option value="plotagem">Plotagem</option>
+                            <option value="cartao-visita">Cartão de Visita</option>
+                            <option value="panfletos">Panfletos</option>
+                            <option value="agendas">Agendas</option>
+                            <option value="banners">Banners</option>
+                            <option value="outros">Outro</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="mensagem" class="form-label">Mensagem</label>
+                        <textarea
+                            id="mensagem"
+                            name="mensagem"
+                            class="form-input form-textarea"
+                            placeholder="Conte-nos sobre seu projeto..."
+                            rows="4"
+                            required
+                        ></textarea>
+                    </div>
+                    <button type="submit" class="form-submit">Enviar Mensagem</button>
+                </form>
             </div>
+        </section>
 
+        <!-- ============================================
+             FOOTER - Rodapé Final
+             ============================================ -->
+        <footer class="footer-bottom">
             <p class="footer-copyright">
                 © 2026 <span class="footer-brand">OuseDesign</span>. Todos os direitos reservados.
             </p>
-        </section>
+        </footer>
 
         <!-- ============================================
              MODAL - Detalhes dos Serviços
