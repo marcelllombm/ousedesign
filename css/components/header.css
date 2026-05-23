@@ -56,17 +56,21 @@
         opacity var(--transition-base);
 }
 
-/* Animação ☰ → X */
-.header__menu-toggle.open .header__menu-toggle-line:nth-child(1) {
-    transform: translateY(7px) rotate(45deg);
+/* Esconde as linhas e mostra o ✕ quando aberto */
+.header__menu-toggle.open .header__menu-toggle-line {
+    display: none;
 }
 
-.header__menu-toggle.open .header__menu-toggle-line:nth-child(2) {
-    opacity: 0;
+.header__menu-close {
+    display: none;
+    font-size: 1.4rem;
+    font-weight: 300;
+    color: var(--text-white);
+    line-height: 1;
 }
 
-.header__menu-toggle.open .header__menu-toggle-line:nth-child(3) {
-    transform: translateY(-7px) rotate(-45deg);
+.header__menu-toggle.open .header__menu-close {
+    display: block;
 }
 
 .header__menu-toggle:focus {
@@ -77,12 +81,8 @@
 
 /* Estilo do botão quando o menu está aberto (sobre o overlay) */
 .header__menu-toggle.open {
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: var(--radius-sm);
-}
-
-.header__menu-toggle.open .header__menu-toggle-line {
-    background: var(--text-white);
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
 }
 
 /* =====================================================
@@ -128,7 +128,7 @@
 
 .header__logo-tagline {
     display: block;
-    font-size: 0.6rem;
+    font-size: 0.8rem;
     font-weight: 500;
     color: var(--color-navy);
     letter-spacing: 0.04em;
