@@ -44,7 +44,7 @@
     position: absolute;
     z-index: 99px;
     background: url(../../assets/img/bg-hero.png) center center / cover no-repeat;
-    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 80%);
+    /* clip-path: polygon(0 0, 100% 0, 100% 100%, 0 80%);*/
 }
 
 .hero-title {
@@ -117,6 +117,7 @@
 /* =====================================================
    5. CARDS DE SERVIÇOS (Base Mobile)
    ===================================================== */
+
 .service-card {
     position: absolute;
     width: 110px;
