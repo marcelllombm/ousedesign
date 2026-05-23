@@ -60,7 +60,7 @@ document.addEventListener("keydown", function (e) {
 // ============================================
 const menuToggle = document.querySelector(".header__menu-toggle");
 const navOverlay = document.getElementById("navOverlay");
-const overlayLinks = document.querySelectorAll(".header__nav-overlay-link");
+const overlayLinks = document.querySelectorAll(".header__nav-overlay-link, .header__nav-overlay-cta");
 
 /**
  * Abre o menu mobile

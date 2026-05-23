@@ -26,6 +26,13 @@ body {
     color: #333;
     overflow-x: hidden;
     line-height: 1.5;
+    padding-top: 75px;
+}
+
+@media (max-width: 374px) {
+    body {
+        padding-top: 65px;
+    }
 }
 
 body.modal-open {
@@ -79,7 +86,7 @@ body.menu-open {
 
     /* Z-indexes */
     --z-header: 1000;
-    --z-cards: 10;
+    --z-cards: 100;
     --z-modal: 9999;
 
     /* Estado de Scroll (controlado por JS) */
