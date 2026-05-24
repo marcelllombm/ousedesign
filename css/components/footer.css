@@ -278,7 +278,7 @@
 }
 
 .contact-info {
-    text-align: center;
+    text-align: left;
 }
 
 .contact-title {
@@ -298,7 +298,7 @@
     display: flex;
     flex-direction: column;
     gap: 15px;
-    align-items: center;
+    align-items: flex-start;
 }
 
 .contact-detail-item {
@@ -456,7 +456,50 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+    gap: 16px;
+}
+
+.footer-social {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.footer-social-title {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.6);
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+
+.footer-social-icons {
+    display: flex;
+    align-items: center;
     gap: 12px;
+}
+
+.footer-social-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.7);
+    transition:
+        background var(--transition-base),
+        color var(--transition-base),
+        transform var(--transition-fast);
+    text-decoration: none;
+}
+
+.footer-social-link:hover {
+    background: var(--color-orange);
+    color: #ffffff;
+    transform: translateY(-2px);
 }
 
 .footer-logo-wrapper {

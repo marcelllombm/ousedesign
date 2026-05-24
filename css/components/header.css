@@ -113,10 +113,6 @@
         transform: none;
         justify-self: center;
     }
-
-    .header__cta {
-        display: none;
-    }
 }
 
 .header__logo-img {
@@ -151,7 +147,10 @@
    5. BOTÃO CTA
    ===================================================== */
 .header__cta {
-    background: var(--color-navy);
+    display: none;
+    align-items: center;
+    gap: 8px;
+    background: #25D366;
     color: var(--text-white);
     padding: 8px 20px;
     border-radius: var(--radius-xl);
@@ -163,14 +162,14 @@
         box-shadow var(--transition-base);
     cursor: pointer;
     border: none;
-    justify-self: end;
     white-space: nowrap;
+    text-decoration: none;
 }
 
 .header__cta:hover {
-    background: #152a5a;
+    background: #1da851;
     transform: translateY(-2px);
-    box-shadow: 0 5px 20px rgba(10, 25, 63, 0.3);
+    box-shadow: 0 5px 20px rgba(37, 211, 102, 0.35);
 }
 
 .header__cta:focus {
@@ -180,6 +179,10 @@
 
 .header__cta:active {
     transform: translateY(0);
+}
+
+.header__cta-icon {
+    flex-shrink: 0;
 }
 
 /* =====================================================
@@ -215,9 +218,11 @@
 }
 
 .header__nav-overlay-cta {
-    display: inline-block;
-    background: var(--color-orange);
-    color: var(--color-navy);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #25D366;
+    color: #ffffff;
     font-weight: 700;
     font-size: 1.1rem;
     padding: 14px 40px;
@@ -238,7 +243,7 @@
 }
 
 .header__nav-overlay-cta:hover {
-    background: #e09515;
+    background: #1da851;
 }
 
 .header__nav-overlay.active {
@@ -424,6 +429,7 @@
 
     /* CTA à direita */
     .header__cta {
+        display: inline-flex;
         padding: 12px 30px;
         font-size: 1rem;
         justify-self: end;
