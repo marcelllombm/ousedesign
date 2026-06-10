@@ -20,6 +20,7 @@
     flex-direction: column;
     align-items: center;
     overflow: hidden;
+    background-color: var(--color-pink-light);
 }
 
 /* =====================================================
@@ -44,7 +45,22 @@
     position: absolute;
     z-index: 99;
     background: url(../../assets/img/bg-hero.png) center center / cover no-repeat;
-    /* clip-path: polygon(0 0, 100% 0, 100% 100%, 0 80%);*/
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 80%);
+    opacity: calc(1 - (var(--scroll-progress) * 2));
+    transition: opacity var(--transition-slow);
+    pointer-events: none;
+}
+
+.bg-services {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--color-pink-light);
+    z-index: 90;
+    opacity: var(--scroll-progress);
+    transition: opacity var(--transition-slow);
 }
 
 .hero-title {
@@ -144,19 +160,223 @@
         transform var(--transition-base);
 
     /* Transform 3D para performance */
-    transform: translate3d(
-            calc(-50% + var(--start-x) + (var(--end-x) - var(--start-x)) * var(--scroll-progress)),
+    transform: translate3d(calc(-50% + var(--start-x) + (var(--end-x) - var(--start-x)) * var(--scroll-progress)),
             calc(-50% + var(--start-y) + (var(--end-y) - var(--start-y)) * var(--scroll-progress)),
-            0
-        )
-        rotate(calc(var(--start-rot) + (var(--end-rot) - var(--start-rot)) * var(--scroll-progress)))
-        scale(var(--card-scale));
+            0) rotate(calc(var(--start-rot) + (var(--end-rot) - var(--start-rot)) * var(--scroll-progress))) scale(var(--card-scale));
 
     opacity: calc(var(--start-op) + (var(--end-op) - var(--start-op)) * var(--scroll-progress));
     z-index: var(--z-index);
 
     /* Melhora performance em dispositivos móviles */
     will-change: transform, opacity;
+}
+
+.bg-topo-de-bolo {
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
+        url(../../assets/img/topo-de-bolo.jpeg) center center / cover no-repeat;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+.bg-topo-de-bolo .service-card-title {
+    color: #ffffff;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 4px 8px;
+    border-radius: var(--radius-sm);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+    width: 100%;
+}
+
+.bg-topo-de-bolo .service-card-hint {
+    color: #ffffff;
+    opacity: 1;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 3px 8px;
+    border-radius: var(--radius-sm);
+    margin-top: 6px;
+}
+
+.bg-adesivos {
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
+        url(../../assets/img/adesivos.png) center center / cover no-repeat;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+.bg-adesivos .service-card-title {
+    color: #ffffff;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 4px 8px;
+    border-radius: var(--radius-sm);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+    width: 100%;
+}
+
+.bg-adesivos .service-card-hint {
+    color: #ffffff;
+    opacity: 1;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 3px 8px;
+    border-radius: var(--radius-sm);
+    margin-top: 6px;
+}
+
+.bg-fachadas {
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
+        url(../../assets/img/fachada.png) center center / cover no-repeat;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+.bg-fachadas .service-card-title {
+    color: #ffffff;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 4px 8px;
+    border-radius: var(--radius-sm);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+    width: 100%;
+}
+
+.bg-fachadas .service-card-hint {
+    color: #ffffff;
+    opacity: 1;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 3px 8px;
+    border-radius: var(--radius-sm);
+    margin-top: 6px;
+}
+
+.bg-banners {
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
+        url(../../assets/img/banners.png) center center / cover no-repeat;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+.bg-banners .service-card-title {
+    color: #ffffff;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 4px 8px;
+    border-radius: var(--radius-sm);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+    width: 100%;
+}
+
+.bg-banners .service-card-hint {
+    color: #ffffff;
+    opacity: 1;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 3px 8px;
+    border-radius: var(--radius-sm);
+    margin-top: 6px;
+}
+
+.bg-agendas {
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
+        url(../../assets/img/agendas.png) center center / cover no-repeat;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+.bg-agendas .service-card-title {
+    color: #ffffff;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 4px 8px;
+    border-radius: var(--radius-sm);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+    width: 100%;
+}
+
+.bg-agendas .service-card-hint {
+    color: #ffffff;
+    opacity: 1;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 3px 8px;
+    border-radius: var(--radius-sm);
+    margin-top: 6px;
+}
+
+.bg-cartoes-visita {
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
+        url(../../assets/img/cartoes_visita.png) center center / cover no-repeat;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+.bg-cartoes-visita .service-card-title {
+    color: #ffffff;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 4px 8px;
+    border-radius: var(--radius-sm);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+    width: 100%;
+}
+
+.bg-cartoes-visita .service-card-hint {
+    color: #ffffff;
+    opacity: 1;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 3px 8px;
+    border-radius: var(--radius-sm);
+    margin-top: 6px;
+}
+
+.bg-panfletos {
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
+        url(../../assets/img/panfletos.png) center center / cover no-repeat;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+.bg-panfletos .service-card-title {
+    color: #ffffff;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 4px 8px;
+    border-radius: var(--radius-sm);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+    width: 100%;
+}
+
+.bg-panfletos .service-card-hint {
+    color: #ffffff;
+    opacity: 1;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 3px 8px;
+    border-radius: var(--radius-sm);
+    margin-top: 6px;
+}
+
+.bg-plotagem {
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
+        url(../../assets/img/plotagem.png) center center / cover no-repeat;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+.bg-plotagem .service-card-title {
+    color: #ffffff;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 4px 8px;
+    border-radius: var(--radius-sm);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+    width: 100%;
+}
+
+.bg-plotagem .service-card-hint {
+    color: #ffffff;
+    opacity: 1;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 3px 8px;
+    border-radius: var(--radius-sm);
+    margin-top: 6px;
 }
 
 .service-card:hover,

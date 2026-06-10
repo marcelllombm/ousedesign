@@ -10,43 +10,43 @@
 const servicesData = [
     {
         title: "Topo de Bolo",
-        desc: "Produzimos topos de bolo personalizados com corte a laser preciso. Detalhes impecáveis para deixar a comemoração com a cara do cliente.",
-        img: "https://via.placeholder.com/600x800/0A193F/ffffff?text=Foto+Topo+de+Bolo",
+        desc: "Produzimos topos de bolo personalizados com corte  preciso. Detalhes impecáveis para deixar a comemoração com a cara do cliente.",
+        img: "assets/img/topo-de-bolo.jpeg",
     },
     {
         title: "Adesivos Personalizados",
         desc: "Adesivos com recorte eletrônico e alta fixação. Trabalhamos com vinil de alta qualidade, ideal para embalagens, vitrines ou brindes.",
-        img: "https://via.placeholder.com/600x800/7B1FA2/ffffff?text=Foto+Adesivos",
+        img: "assets/img/adesivos.png",
     },
     {
         title: "Fachadas Comerciais",
         desc: "Especialistas em fachadas de ACM e lona. Trazemos impacto visual e durabilidade para a frente do seu negócio, chamando a atenção de quem passa.",
-        img: "https://via.placeholder.com/600x800/F5A623/ffffff?text=Foto+Fachada",
+        img: "assets/img/fachada.png",
     },
     {
         title: "Plotagem de Veículos",
         desc: "Transforme sua frota em um outdoor ambulante. Realizamos envelopamento parcial ou total com materiais resistentes à ação do sol e chuva.",
-        img: "https://via.placeholder.com/600x800/4A90E2/ffffff?text=Foto+Plotagem",
+        img: "assets/img/plotagem.png",
     },
     {
         title: "Cartões de Visita",
         desc: "A primeira impressão é a que fica. Impressão de alta resolução com opções de acabamento premium, como verniz localizado e laminação fosca.",
-        img: "https://via.placeholder.com/600x800/0A193F/ffffff?text=Foto+Cartoes",
+        img: "assets/img/cartoes_visita.png",
     },
     {
         title: "Panfletos",
         desc: "Material impresso de rápida circulação com cores vibrantes. Essencial para ações de marketing local e divulgação de promoções imperdíveis.",
-        img: "https://via.placeholder.com/600x800/7B1FA2/ffffff?text=Foto+Panfletos",
+        img: "assets/img/panfletos.png",
     },
     {
         title: "Agendas e Kits",
         desc: "Agendas personalizadas corporativas. Ótima opção para fidelizar clientes no fim do ano ou padronizar o material da sua equipe de vendas.",
-        img: "https://via.placeholder.com/600x800/F5A623/ffffff?text=Foto+Agendas",
+        img: "assets/img/agendas.png",
     },
     {
         title: "Banners",
         desc: "Lonas de alta resistência e impressão digital sem limites de tamanho. Perfeito para sinalização interna, festas e feiras de negócios.",
-        img: "https://via.placeholder.com/600x800/4A90E2/ffffff?text=Foto+Banners",
+        img: "assets/img/banners.png",
     },
 ];
 
