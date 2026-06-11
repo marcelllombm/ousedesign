@@ -57,7 +57,7 @@ body.menu-open {
     --bg-color: #f4f7f6;
     --bg-gradient-start: #fdfbfb;
     --bg-gradient-end: #ebedee;
-    --color-pink-light: #ffeef2;
+    --color-pink-light: #FDF5E6;
 
     /* Cores de Texto */
     --text-primary: #333;
@@ -100,7 +100,12 @@ body.menu-open {
 /* =====================================================
    3. TIPOGRAFIA BASE
    ===================================================== */
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
     color: var(--color-navy);
     line-height: 1.2;
     font-weight: 700;

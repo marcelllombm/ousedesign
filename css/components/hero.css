@@ -30,7 +30,7 @@
     position: relative;
     max-width: 90%;
     text-align: center;
-    margin-top: 12vh;
+    margin-top: 8vh;
     z-index: 5;
     opacity: calc(1 - (var(--scroll-progress) * 3));
     transform: translate3d(0, calc(var(--scroll-progress) * -50px), 0);
@@ -64,7 +64,7 @@
 }
 
 .hero-title {
-    font-size: 2.8rem;
+    font-size: 2.2rem;
     color: var(--text-white);
     line-height: 1.2;
     margin: 10px;
@@ -122,7 +122,7 @@
    ===================================================== */
 .hero-cards-wrapper {
     position: absolute;
-    top: 55%;
+    top: calc(70% - (22% * var(--scroll-progress)));
     left: 50%;
     transform: translate(-50%, -50%);
     width: 0;
@@ -447,11 +447,11 @@
 
     .hero-content {
         max-width: 80%;
-        margin-top: 15vh;
+        margin-top: 10vh;
     }
 
     .hero-title {
-        font-size: 2.6rem;
+        font-size: 2.4rem;
     }
 
     .hero-subtitle {
@@ -463,7 +463,7 @@
     }
 
     .hero-cards-wrapper {
-        top: 55%;
+        top: calc(66% - (18% * var(--scroll-progress)));
     }
 
     .service-card {
