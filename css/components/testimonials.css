@@ -140,3 +140,73 @@
         font-size: 1.1rem;
     }
 }
+
+/* =====================================================
+   3. GOOGLE REVIEWS WIDGET (Elfsight)
+   ===================================================== */
+.google-reviews-widget-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    min-height: 400px; /* Evita que a seção encolha enquanto o widget é carregado */
+    display: block;
+}
+
+/* Forçar o fundo geral do widget a ser transparente (revelando o fundo roxo do site) */
+.google-reviews-widget-container,
+.google-reviews-widget-container div,
+.google-reviews-widget-container iframe,
+.google-reviews-widget-container [class*="WidgetContainer"],
+.google-reviews-widget-container [class*="Container"],
+.google-reviews-widget-container [class*="Main__Component"],
+.google-reviews-widget-container [class*="Inner__Component"],
+.google-reviews-widget-container [class*="Header__Container"],
+.google-reviews-widget-container [class*="Header__Component"],
+.google-reviews-widget-container [class*="Slider__Component"],
+.google-reviews-widget-container [class*="SliderContainer"],
+.google-reviews-widget-container [class*="Carousel__Container"],
+.google-reviews-widget-container [class*="Grid__Container"] {
+    background-color: transparent !important;
+    background: transparent !important;
+    border-color: transparent !important;
+}
+
+/* Manter os cards dos depoimentos com fundo roxo escuro */
+.google-reviews-widget-container [class*="Card__Container"],
+.google-reviews-widget-container [class*="Card-Container"],
+.google-reviews-widget-container [class*="Card__Component"],
+.google-reviews-widget-container [class*="ReviewCard__Container"],
+.google-reviews-widget-container [class*="ReviewCard"],
+.google-reviews-widget-container [class*="eui-card"],
+.google-reviews-widget-container [class*="e-google-reviews-review"] {
+    background-color: #2c184e !important;
+    color: #ffffff !important;
+    border: none !important;
+    box-shadow: var(--shadow-sm) !important;
+}
+
+/* Garantir que todos os textos internos do card e do cabeçalho sejam brancos */
+.google-reviews-widget-container [class*="Text__Container"],
+.google-reviews-widget-container [class*="Text__Component"],
+.google-reviews-widget-container [class*="AuthorName"],
+.google-reviews-widget-container [class*="Name__Container"],
+.google-reviews-widget-container [class*="ReviewText"],
+.google-reviews-widget-container [class*="Name__Component"],
+.google-reviews-widget-container [class*="Header"] [class*="Title"],
+.google-reviews-widget-container [class*="Header"] [class*="Rating"],
+.google-reviews-widget-container [class*="Header"] [class*="Count"],
+.google-reviews-widget-container [class*="Header"] span,
+.google-reviews-widget-container [class*="Header"] h3,
+.google-reviews-widget-container [class*="Header"] div,
+.google-reviews-widget-container [class*="RatingNumber"] {
+    color: #ffffff !important;
+}
+
+/* Estrelas laranjas */
+.google-reviews-widget-container [class*="Stars__Container"] svg,
+.google-reviews-widget-container [class*="Star"] svg {
+    fill: var(--color-orange) !important;
+}
+
+
+

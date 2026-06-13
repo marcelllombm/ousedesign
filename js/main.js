@@ -161,3 +161,104 @@ if (navOverlay) {
         }
     });
 }
+
+// ============================================
+// FORMULÁRIO DE CONTATO - Envio de E-mail via AJAX
+// ============================================
+const contactForm = document.getElementById("contactForm");
+const statusPopup = document.getElementById("statusPopup");
+const statusPopupIcon = document.getElementById("statusPopupIcon");
+const statusPopupTitle = document.getElementById("statusPopupTitle");
+const statusPopupDesc = document.getElementById("statusPopupDesc");
+const statusPopupBtn = document.getElementById("statusPopupBtn");
+
+/**
+ * Mostra o popup com mensagem de status
+ */
+function showStatusPopup(success, title, message) {
+    statusPopupIcon.textContent = success ? "✅" : "❌";
+    statusPopupTitle.textContent = title;
+    statusPopupDesc.textContent = message;
+    statusPopup.classList.add("active");
+}
+
+/**
+ * Fecha o popup de status
+ */
+if (statusPopupBtn) {
+    statusPopupBtn.addEventListener("click", function () {
+        statusPopup.classList.remove("active");
+    });
+}
+
+if (statusPopup) {
+    statusPopup.addEventListener("click", function (e) {
+        if (e.target === statusPopup) {
+            statusPopup.classList.remove("active");
+        }
+    });
+}
+
+if (contactForm) {
+    contactForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const submitBtn = contactForm.querySelector(".form-submit");
+        const originalText = submitBtn.textContent;
+        
+        // Estado de "Enviando"
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Enviando...";
+
+        const formData = new FormData(contactForm);
+        
+        // Transforma FormData em um objeto para enviar como JSON
+        const object = {};
+        formData.forEach((value, key) => object[key] = value);
+        const json = JSON.stringify(object);
+
+        fetch("https://formsubmit.co/ajax/0eef4449411a3295fdf05739b1778e64", {
+            method: "POST",
+            headers: { 
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            },
+            body: json
+        })
+        .then(response => response.json())
+        .then(data => {
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalText;
+
+            if (data.success === "true" || data.success === true) {
+                // Sucesso
+                showStatusPopup(
+                    true, 
+                    "Mensagem Enviada!", 
+                    "Sua solicitação de orçamento foi enviada com sucesso! Entraremos em contato o mais rápido possível."
+                );
+                contactForm.reset();
+            } else {
+                // Erro do servidor
+                showStatusPopup(
+                    false, 
+                    "Ops, algo deu errado!", 
+                    "Não conseguimos enviar a mensagem. Por favor, tente novamente ou entre em contato pelo WhatsApp."
+                );
+            }
+        })
+        .catch(error => {
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalText;
+            
+            // Erro de rede/conexão
+            showStatusPopup(
+                false, 
+                "Falha na Conexão!", 
+                "Houve um problema de rede ao tentar enviar os dados. Verifique seu sinal e tente de novo."
+            );
+        });
+    });
+}
+
+
