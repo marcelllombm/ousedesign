@@ -51,6 +51,28 @@ const CONFIG_DATA = {
             formato1: 1.10, // 10% extra pelo corte de lacre de segurança
             formato2: 1.0
         }
+    },
+    saborValidade: {
+        name: "Adesivos de Sabor/Validade",
+        sizes: ["4x5 a", "3x4 a", "4x5 b", "3x4 b"],
+        finishes: [
+            { id: "modelo1", name: "Modelo 1", icon: "🏷️", desc: "Cabeçalho circular ondulado e corpo retangular com campos." },
+            { id: "modelo2", name: "Modelo 2", icon: "✨", desc: "Cabeçalho circular liso e corpo retangular com campos." },
+            { id: "modelo3", name: "Modelo 3", icon: "🌸", desc: "Formato retangular com bordas externas onduladas." },
+            { id: "modelo4", name: "Modelo 4", icon: "⬜", desc: "Retângulo arredondado padrão com campos internos." }
+        ],
+        prices: {
+            "4x5 a": { 100: 55.00, 300: 100.00, 500: 135.00, 1000: 210.00 },
+            "3x4 a": { 100: 45.00, 300: 80.00, 500: 110.00, 1000: 170.00 },
+            "4x5 b": { 100: 55.00, 300: 100.00, 500: 135.00, 1000: 210.00 },
+            "3x4 b": { 100: 45.00, 300: 80.00, 500: 110.00, 1000: 170.00 }
+        },
+        multiplier: {
+            modelo1: 1.0,
+            modelo2: 1.0,
+            modelo3: 1.0,
+            modelo4: 1.0
+        }
     }
 };
 
@@ -84,7 +106,10 @@ const DOM = {
     stickerDetailText: document.getElementById("stickerDetailText"),
     stickerBadge: document.getElementById("stickerBadge"),
     stickerLacreDouble: document.getElementById("stickerLacreDouble"),
+    stickerSaborValidade: document.getElementById("stickerSaborValidade"),
     lacreX: document.getElementById("lacreX"),
+    saborValidadeWhiteBg: document.getElementById("saborValidadeWhiteBg"),
+    saborValidadeDotted: document.getElementById("saborValidadeDotted"),
     sizeIndicatorH: document.getElementById("sizeIndicatorH"),
     sizeIndicatorV: document.getElementById("sizeIndicatorV"),
     materialBtns: document.querySelectorAll(".mockup-btn"),
@@ -237,9 +262,12 @@ function changeCategory(category) {
     if (category === "vinil") {
         state.size = "5x5";
         state.finish = "redondo";
-    } else {
+    } else if (category === "lacre") {
         state.size = "4x10";
         state.finish = "formato1";
+    } else if (category === "saborValidade") {
+        state.size = "4x5 a";
+        state.finish = "modelo1";
     }
 
     // Reconstrói as opções de tamanho e acabamento
@@ -542,11 +570,41 @@ function generateScallopPath(centerX, centerY, baseRadius, amplitude, scallopsCo
 }
 
 /**
+ * Gera o caminho SVG elíptico ondulado
+ */
+function generateScallopPathEllipse(centerX, centerY, rx, ry, ampX, ampY, scallopsCount) {
+    let path = [];
+    const steps = 180;
+    for (let i = 0; i <= steps; i++) {
+        const theta = (i / steps) * 2 * Math.PI;
+        const factor = Math.cos(scallopsCount * theta);
+        const x = centerX + (rx + ampX * factor) * Math.cos(theta);
+        const y = centerY + (ry + ampY * factor) * Math.sin(theta);
+        if (i === 0) {
+            path.push(`M ${x.toFixed(2)} ${y.toFixed(2)}`);
+        } else {
+            path.push(`L ${x.toFixed(2)} ${y.toFixed(2)}`);
+        }
+    }
+    path.push("Z");
+    return path.join(" ");
+}
+
+/**
  * Ajusta formas, dimensões e design do adesivo simulado
  */
 function updateStickerPreview(config, finishObj) {
-    // Separamos largura e altura do tamanho (ex: "5x5" -> width=5, height=5; "3x6" -> width=3, height=6)
-    const [wVal, hVal] = state.size.split("x").map(Number);
+    // Separamos largura e altura do tamanho
+    const parts = state.size.split("x");
+    let wVal = parseFloat(parts[0]);
+    let hVal = parseFloat(parts[1]);
+    
+    // Se for formato horizontal "b", invertemos largura e altura
+    if (state.size.includes("b")) {
+        const temp = wVal;
+        wVal = hVal;
+        hVal = temp;
+    }
     
     // Ajustar escala visual para caber proporcionalmente no canvas
     const maxVal = Math.max(wVal, hVal);
@@ -554,8 +612,10 @@ function updateStickerPreview(config, finishObj) {
     
     if (state.category === "vinil") {
         scalePercent = 35 + ((maxVal - 3) / 7) * 35;
-    } else {
+    } else if (state.category === "lacre") {
         scalePercent = 50 + ((maxVal - 6) / 9) * 35;
+    } else {
+        scalePercent = 55 + ((maxVal - 4) / 8) * 30;
     }
     
     let computedWidth = scalePercent;
@@ -573,14 +633,16 @@ function updateStickerPreview(config, finishObj) {
     
     // Atualizar as classes de formato do elemento
     DOM.stickerElement.className = "sticker-element"; // Reset
-    DOM.stickerElement.classList.add(`size-${state.size.replace("x", "-")}`);
+    DOM.stickerElement.classList.add(`size-${state.size.replace("x", "-").replace(/\s+/g, "-")}`);
     
     let pathD = "";
     
-    // Resetar visibilidade das linhas pontilhadas
+    // Resetar visibilidade das linhas pontilhadas e BG Sabor/Validade
     if (DOM.stickerSvgDottedCircle) DOM.stickerSvgDottedCircle.style.display = "none";
     if (DOM.stickerSvgDottedRect) DOM.stickerSvgDottedRect.style.display = "none";
     if (DOM.lacreX) DOM.lacreX.style.display = "none";
+    if (DOM.saborValidadeWhiteBg) DOM.saborValidadeWhiteBg.style.display = "none";
+    if (DOM.saborValidadeDotted) DOM.saborValidadeDotted.style.display = "none";
 
     // Adiciona classe de formato/acabamento
     if (state.category === "vinil") {
@@ -604,7 +666,7 @@ function updateStickerPreview(config, finishObj) {
                 DOM.stickerSvgDottedCircle.setAttribute("r", "32"); // Um pouco menor para ficar concêntrico com as ondas
             }
         }
-    } else {
+    } else if (state.category === "lacre") {
         if (state.finish === "formato1") {
             if (state.size === "3x6") {
                 DOM.stickerElement.classList.add("shape-double-circle-lacre");
@@ -648,16 +710,109 @@ function updateStickerPreview(config, finishObj) {
             DOM.stickerElement.classList.add("shape-rect");
             pathD = "M 5 5 L 95 5 A 4 4 0 0 1 99 9 L 99 91 A 4 4 0 0 1 95 95 L 5 95 A 4 4 0 0 1 1 91 L 1 9 A 4 4 0 0 1 5 5 Z";
         }
+    } else if (state.category === "saborValidade") {
+        const k = wVal / hVal;
+        const isHorizontal = state.size.includes("b");
+
+        if (state.finish === "modelo1" || state.finish === "modelo2") {
+            DOM.stickerElement.classList.add("shape-sabor-validade-combined");
+            if (isHorizontal) {
+                const ry = 35;
+                const rx = 35 / k;
+                const x_rect_left = 58;
+                const x_rect_right = 97;
+                const dx = x_rect_left - 35;
+                let y_offset = 0;
+                if (Math.abs(dx) < rx) {
+                    y_offset = ry * Math.sqrt(1 - (dx / rx) ** 2);
+                }
+                const y_bottom = 50 + y_offset;
+                const y_top = 50 - y_offset;
+                
+                pathD = `M ${x_rect_left} ${y_top.toFixed(2)} ` +
+                        `A ${rx.toFixed(2)} ${ry} 0 1 0 ${x_rect_left} ${y_bottom.toFixed(2)} ` +
+                        `L ${x_rect_left} 90 ` +
+                        `A 4 5 0 0 0 62 95 ` +
+                        `L 93 95 ` +
+                        `A 4 5 0 0 0 ${x_rect_right} 90 ` +
+                        `L ${x_rect_right} 10 ` +
+                        `A 4 5 0 0 0 93 5 ` +
+                        `L 62 5 ` +
+                        `A 4 5 0 0 0 ${x_rect_left} 10 ` +
+                        `Z`;
+            } else {
+                const rx = 35;
+                const ry = 35 * k;
+                const y_rect_top = 58;
+                const y_rect_bottom = 97;
+                const dy = y_rect_top - 35;
+                let x_offset = 0;
+                if (Math.abs(dy) < ry) {
+                    x_offset = rx * Math.sqrt(1 - (dy / ry) ** 2);
+                }
+                const x_right = 50 + x_offset;
+                const x_left = 50 - x_offset;
+                
+                pathD = `M ${x_left.toFixed(2)} ${y_rect_top} ` +
+                        `A ${rx} ${ry.toFixed(2)} 0 1 1 ${x_right.toFixed(2)} ${y_rect_top} ` +
+                        `L 90 ${y_rect_top} ` +
+                        `A 5 4 0 0 1 95 62 ` +
+                        `L 95 93 ` +
+                        `A 5 4 0 0 1 90 ${y_rect_bottom} ` +
+                        `L 10 ${y_rect_bottom} ` +
+                        `A 5 4 0 0 1 5 93 ` +
+                        `L 5 62 ` +
+                        `A 5 4 0 0 1 10 ${y_rect_top} ` +
+                        `Z`;
+            }
+
+            if (DOM.saborValidadeWhiteBg) {
+                DOM.saborValidadeWhiteBg.style.display = "block";
+                if (state.finish === "modelo1") {
+                    if (isHorizontal) {
+                        DOM.saborValidadeWhiteBg.setAttribute("d", generateScallopPathEllipse(35, 50, 27 / k, 27, 2 / k, 2, 16));
+                    } else {
+                        DOM.saborValidadeWhiteBg.setAttribute("d", generateScallopPathEllipse(50, 35, 27, 27 * k, 2, 2 * k, 16));
+                    }
+                } else {
+                    if (isHorizontal) {
+                        DOM.saborValidadeWhiteBg.setAttribute("d", `M 35 50 m -${(27/k).toFixed(2)}, 0 a ${(27/k).toFixed(2)},27 0 1,0 ${(54/k).toFixed(2)},0 a ${(27/k).toFixed(2)},27 0 1,0 -${(54/k).toFixed(2)},0`);
+                    } else {
+                        DOM.saborValidadeWhiteBg.setAttribute("d", `M 50 35 m -27, 0 a 27,${(27*k).toFixed(2)} 0 1,0 54,0 a 27,${(27*k).toFixed(2)} 0 1,0 -54,0`);
+                    }
+                }
+            }
+
+            if (DOM.saborValidadeDotted) {
+                DOM.saborValidadeDotted.style.display = "block";
+                if (isHorizontal) {
+                    DOM.saborValidadeDotted.setAttribute("d", `M 35 50 m -${(22/k).toFixed(2)}, 0 a ${(22/k).toFixed(2)},22 0 1,0 ${(44/k).toFixed(2)},0 a ${(22/k).toFixed(2)},22 0 1,0 -${(44/k).toFixed(2)},0`);
+                } else {
+                    DOM.saborValidadeDotted.setAttribute("d", `M 50 35 m -22, 0 a 22,${(22*k).toFixed(2)} 0 1,0 44,0 a 22,${(22*k).toFixed(2)} 0 1,0 -44,0`);
+                }
+            }
+
+        } else if (state.finish === "modelo3") {
+            DOM.stickerElement.classList.add("shape-sabor-validade-scallop-rect");
+            if (isHorizontal) {
+                pathD = generateScallopPathEllipse(50, 50, 45, 45 / k, 3.5, 3.5 / k, 24);
+            } else {
+                pathD = generateScallopPathEllipse(50, 50, 45 * k, 45, 3.5 * k, 3.5, 24);
+            }
+        } else {
+            DOM.stickerElement.classList.add("shape-rect");
+            pathD = "M 5 5 L 95 5 A 4 4 0 0 1 99 9 L 99 91 A 4 4 0 0 1 95 95 L 5 95 A 4 4 0 0 1 1 91 L 1 9 A 4 4 0 0 1 5 5 Z";
+        }
     }
 
     // Setar o path gerado no SVG
     if (DOM.stickerSvgPath) {
         DOM.stickerSvgPath.setAttribute("d", pathD);
-        const isOrangeLacre = (state.category === "lacre" && (
+        const isOrangeBg = (state.category === "saborValidade" || (state.category === "lacre" && (
             state.finish === "formato2" ||
             (state.finish === "formato1" && (state.size === "3x6" || state.size === "4x9" || state.size === "4x10" || state.size === "4x12" || state.size === "4x14" || state.size === "4x15"))
-        ));
-        if (isOrangeLacre) {
+        )));
+        if (isOrangeBg) {
             DOM.stickerSvgPath.setAttribute("fill", "#f25a24"); // Laranja vibrante do lacre de segurança
         } else if (state.category === "vinil") {
             DOM.stickerSvgPath.setAttribute("fill", "#e88d67"); // Laranja pêssego padrão da Ouse
@@ -679,8 +834,9 @@ function updateStickerPreview(config, finishObj) {
         (state.finish === "formato1" && (state.size === "3x6" || state.size === "4x9" || state.size === "4x10" || state.size === "4x12" || state.size === "4x14" || state.size === "4x15"))
     ));
     
-    // Primeiro, restaurar displays padrão caso estivéssemos no modo de duplo círculo
+    // Primeiro, restaurar displays padrão caso estivéssemos no modo de duplo círculo ou sabor/validade
     if (DOM.stickerLacreDouble) DOM.stickerLacreDouble.style.display = "none";
+    if (DOM.stickerSaborValidade) DOM.stickerSaborValidade.style.display = "none";
     DOM.stickerLogoText.style.display = "block";
     DOM.stickerTypeText.style.display = "block";
     DOM.stickerDetailText.style.display = "block";
@@ -688,6 +844,12 @@ function updateStickerPreview(config, finishObj) {
 
     if (showDoubleTextLacre) {
         if (DOM.stickerLacreDouble) DOM.stickerLacreDouble.style.display = "block";
+        DOM.stickerLogoText.style.display = "none";
+        DOM.stickerTypeText.style.display = "none";
+        DOM.stickerDetailText.style.display = "none";
+        if (DOM.stickerBadge) DOM.stickerBadge.style.display = "none";
+    } else if (state.category === "saborValidade") {
+        if (DOM.stickerSaborValidade) DOM.stickerSaborValidade.style.display = "block";
         DOM.stickerLogoText.style.display = "none";
         DOM.stickerTypeText.style.display = "none";
         DOM.stickerDetailText.style.display = "none";

@@ -1229,6 +1229,204 @@
     stroke-width: 1.8px !important;
 }
 
+/* =====================================================
+   12. SUPORTE A CATEGORIA SABOR/VALIDADE
+   ===================================================== */
+
+/* Contêiner principal da simulação */
+.sticker-content__sabor-validade {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+/* Título "SUA ARTE AQUI" no círculo superior */
+.sticker-content__sabor-title {
+    font-family: "Impact", "Arial Black", sans-serif;
+    font-size: 1.15rem;
+    font-style: italic;
+    line-height: 0.9;
+    margin: 0;
+    text-align: center;
+    white-space: nowrap;
+    font-weight: 900;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    paint-order: stroke fill;
+    -webkit-paint-order: stroke fill;
+}
+
+/* Cores do título baseadas no acabamento */
+.shape-sabor-validade-combined .sticker-content__sabor-title {
+    color: #f25a24 !important; /* Laranja da Ouse no círculo superior branco */
+    text-shadow: none !important;
+}
+
+.shape-sabor-validade-scallop-rect .sticker-content__sabor-title,
+.shape-rect.size-4-5-a .sticker-content__sabor-title,
+.shape-rect.size-3-4-a .sticker-content__sabor-title,
+.shape-rect.size-4-5-b .sticker-content__sabor-title,
+.shape-rect.size-3-4-b .sticker-content__sabor-title {
+    color: #ffffff !important; /* Branco no fundo laranja sólido */
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+/* Posicionamento do título para orientações e tamanhos */
+/* Vertical ("a"): círculo no topo (centro geométrico a 35% de altura) */
+.size-4-5-a .sticker-content__sabor-title,
+.size-3-4-a .sticker-content__sabor-title {
+    position: absolute;
+    top: 35%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* Horizontal ("b"): círculo na esquerda (centro geométrico a 35% de largura) */
+.size-4-5-b .sticker-content__sabor-title,
+.size-3-4-b .sticker-content__sabor-title {
+    position: absolute;
+    top: 50%;
+    left: 35%;
+    transform: translate(-50%, -50%);
+}
+
+/* Ajustes de posicionamento do título para Modelo 3 (Scallop Rect) e Modelo 4 (Standard Rect) */
+/* Que não possuem cabeçalho circular, ficando no topo ou na lateral do retângulo */
+.shape-sabor-validade-scallop-rect.size-4-5-a .sticker-content__sabor-title,
+.shape-sabor-validade-scallop-rect.size-3-4-a .sticker-content__sabor-title,
+.shape-rect.size-4-5-a .sticker-content__sabor-title,
+.shape-rect.size-3-4-a .sticker-content__sabor-title {
+    top: 25%;
+}
+
+.shape-sabor-validade-scallop-rect.size-4-5-b .sticker-content__sabor-title,
+.shape-sabor-validade-scallop-rect.size-3-4-b .sticker-content__sabor-title,
+.shape-rect.size-4-5-b .sticker-content__sabor-title,
+.shape-rect.size-3-4-b .sticker-content__sabor-title {
+    left: 28%;
+}
+
+
+/* Contêiner de Campos (Sabor / Validade) */
+.sticker-content__sabor-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+/* Posicionamento dos campos para orientações e tamanhos */
+/* Vertical ("a"): base retangular de 58% a 97% de altura, centro em 77.5% */
+.size-4-5-a .sticker-content__sabor-fields,
+.size-3-4-a .sticker-content__sabor-fields {
+    position: absolute;
+    top: 77.5%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 82%;
+}
+
+/* Horizontal ("b"): corpo retangular na direita de 58% a 97% de largura, centro em 77.5% */
+.size-4-5-b .sticker-content__sabor-fields,
+.size-3-4-b .sticker-content__sabor-fields {
+    position: absolute;
+    top: 50%;
+    left: 77.5%;
+    transform: translate(-50%, -50%);
+    width: 38%;
+}
+
+/* Ajustes de posicionamento dos campos para Modelo 3 e 4 (sem cabeçalho circular) */
+.shape-sabor-validade-scallop-rect.size-4-5-a .sticker-content__sabor-fields,
+.shape-sabor-validade-scallop-rect.size-3-4-a .sticker-content__sabor-fields,
+.shape-rect.size-4-5-a .sticker-content__sabor-fields,
+.shape-rect.size-3-4-a .sticker-content__sabor-fields {
+    top: 68%;
+}
+
+.shape-sabor-validade-scallop-rect.size-4-5-b .sticker-content__sabor-fields,
+.shape-sabor-validade-scallop-rect.size-3-4-b .sticker-content__sabor-fields,
+.shape-rect.size-4-5-b .sticker-content__sabor-fields,
+.shape-rect.size-3-4-b .sticker-content__sabor-fields {
+    left: 68%;
+    width: 44%;
+}
+
+
+/* Caixas de escrita brancas */
+.sticker-content__field-box {
+    background-color: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    border-radius: 3px;
+    height: 1.35rem;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+/* Marca d'água "Sabor:" no primeiro campo */
+.sticker-content__field-box:not(.date-box)::before {
+    content: "Sabor:";
+    color: rgba(0, 0, 0, 0.28);
+    font-size: 0.65rem;
+    font-weight: 600;
+    font-style: italic;
+    position: absolute;
+    left: 6px;
+    font-family: inherit;
+}
+
+/* Divisores de data no segundo campo (/  /) */
+.date-slashes {
+    color: rgba(0, 0, 0, 0.3);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    font-family: monospace, sans-serif;
+}
+
+/* Rótulo "Validade" abaixo da caixa de data */
+.sticker-content__field-label {
+    font-size: 0.58rem;
+    color: #ffffff;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    text-align: center;
+    margin-top: 1px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+
+/* =====================================================
+   13. RESPONSIVIDADE PARA DISPOSITIVOS MÓVEIS (MOBILE)
+   ===================================================== */
+@media (max-width: 480px) {
+    .sticker-content__sabor-title {
+        font-size: 0.85rem !important;
+    }
+    .sticker-content__field-box {
+        height: 1.05rem !important;
+        border-radius: 2px !important;
+    }
+    .sticker-content__field-box:not(.date-box)::before {
+        font-size: 0.55rem !important;
+        left: 4px !important;
+    }
+    .date-slashes {
+        font-size: 0.62rem !important;
+    }
+    .sticker-content__field-label {
+        font-size: 0.48rem !important;
+        margin-top: 0px !important;
+    }
+}
+
 
 
 
