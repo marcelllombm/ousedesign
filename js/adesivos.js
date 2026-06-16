@@ -36,8 +36,8 @@ const CONFIG_DATA = {
         name: "Lacre Adesivo de Segurança",
         sizes: ["3x6", "4x9", "4x10", "4x12", "4x14", "4x15"],
         finishes: [
-            { id: "formato1", name: "Formato 1", icon: "🏷️", desc: "Retangular reto clássico, ideal para sacolas e caixas." },
-            { id: "formato2", name: "Formato 2", icon: "🔒", desc: "Com cortes de segurança adicionais que se rompem ao abrir." }
+            { id: "formato1", name: "Formato 1", icon: "🔒", desc: "Com cortes de segurança adicionais que se rompem ao abrir." },
+            { id: "formato2", name: "Formato 2", icon: "🏷️", desc: "Retangular reto clássico, ideal para sacolas e caixas." }
         ],
         prices: {
             "3x6": { 100: 45.00, 300: 85.00, 500: 120.00, 1000: 190.00 },
@@ -48,8 +48,8 @@ const CONFIG_DATA = {
             "4x15": { 100: 90.00, 300: 180.00, 500: 255.00, 1000: 425.00 }
         },
         multiplier: {
-            formato1: 1.0,
-            formato2: 1.10 // 10% extra pelo corte de lacre de segurança
+            formato1: 1.10, // 10% extra pelo corte de lacre de segurança
+            formato2: 1.0
         }
     }
 };
@@ -592,11 +592,11 @@ function updateStickerPreview(config, finishObj) {
         }
     } else {
         if (state.finish === "formato1") {
-            DOM.stickerElement.classList.add("shape-rect");
-            pathD = "M 5 5 L 95 5 A 4 4 0 0 1 99 9 L 99 91 A 4 4 0 0 1 95 95 L 5 95 A 4 4 0 0 1 1 91 L 1 9 A 4 4 0 0 1 5 5 Z";
-        } else if (state.finish === "formato2") {
             DOM.stickerElement.classList.add("shape-rect-lacre");
             pathD = "M 8 5 L 92 5 A 8 8 0 0 1 100 13 L 100 87 A 8 8 0 0 1 92 95 L 8 95 A 8 8 0 0 1 0 87 L 0 13 A 8 8 0 0 1 8 5 Z";
+        } else if (state.finish === "formato2") {
+            DOM.stickerElement.classList.add("shape-rect");
+            pathD = "M 5 5 L 95 5 A 4 4 0 0 1 99 9 L 99 91 A 4 4 0 0 1 95 95 L 5 95 A 4 4 0 0 1 1 91 L 1 9 A 4 4 0 0 1 5 5 Z";
         }
     }
 

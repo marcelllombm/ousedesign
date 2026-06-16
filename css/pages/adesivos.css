@@ -223,7 +223,7 @@
     background: #ffffff;
 }
 
-/* Cortes de segurança no lacre Formato 2 (visualizado por linhas internas) */
+/* Cortes de segurança no lacre Formato 1 (visualizado por linhas internas) */
 .sticker-element.shape-rect-lacre::after {
     content: "";
     position: absolute;
