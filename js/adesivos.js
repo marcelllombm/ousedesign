@@ -84,7 +84,6 @@ const DOM = {
     stickerDetailText: document.getElementById("stickerDetailText"),
     stickerBadge: document.getElementById("stickerBadge"),
     stickerLacreDouble: document.getElementById("stickerLacreDouble"),
-    lacreCord: document.getElementById("lacreCord"),
     sizeIndicatorH: document.getElementById("sizeIndicatorH"),
     sizeIndicatorV: document.getElementById("sizeIndicatorV"),
     materialBtns: document.querySelectorAll(".mockup-btn"),
@@ -632,7 +631,6 @@ function updateStickerPreview(config, finishObj) {
     
     // Primeiro, restaurar displays padrão caso estivéssemos no modo de duplo círculo
     if (DOM.stickerLacreDouble) DOM.stickerLacreDouble.style.display = "none";
-    if (DOM.lacreCord) DOM.lacreCord.style.display = "none";
     DOM.stickerLogoText.style.display = "block";
     DOM.stickerTypeText.style.display = "block";
     DOM.stickerDetailText.style.display = "block";
@@ -640,7 +638,6 @@ function updateStickerPreview(config, finishObj) {
 
     if (isDoubleCircleLacre) {
         if (DOM.stickerLacreDouble) DOM.stickerLacreDouble.style.display = "flex";
-        if (DOM.lacreCord) DOM.lacreCord.style.display = "block";
         DOM.stickerLogoText.style.display = "none";
         DOM.stickerTypeText.style.display = "none";
         DOM.stickerDetailText.style.display = "none";
