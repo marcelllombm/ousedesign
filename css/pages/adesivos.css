@@ -294,12 +294,51 @@
 }
 
 /* Posicionamento absoluto para o formato com pescoço longo (4x9) */
-.sticker-element.shape-double-circle-long-lacre .sticker-content__lacre-top {
+.sticker-element.shape-double-circle-long-lacre .sticker-content__lacre-top,
+.sticker-element.shape-rect.size-4-9 .sticker-content__lacre-top {
     top: 25%;
     transform: translate(-50%, -50%) rotate(180deg);
 }
-.sticker-element.shape-double-circle-long-lacre .sticker-content__lacre-bottom {
+.sticker-element.shape-double-circle-long-lacre .sticker-content__lacre-bottom,
+.sticker-element.shape-rect.size-4-9 .sticker-content__lacre-bottom {
     top: 75%;
+    transform: translate(-50%, -50%);
+}
+
+/* Posicionamento para Formato 2 (Retangular) com texto duplo nas pontas */
+.sticker-element.shape-rect.size-4-10 .sticker-content__lacre-top {
+    top: 22.5%;
+    transform: translate(-50%, -50%) rotate(180deg);
+}
+.sticker-element.shape-rect.size-4-10 .sticker-content__lacre-bottom {
+    top: 77.5%;
+    transform: translate(-50%, -50%);
+}
+
+.sticker-element.shape-rect.size-4-12 .sticker-content__lacre-top {
+    top: 18.5%;
+    transform: translate(-50%, -50%) rotate(180deg);
+}
+.sticker-element.shape-rect.size-4-12 .sticker-content__lacre-bottom {
+    top: 81.5%;
+    transform: translate(-50%, -50%);
+}
+
+.sticker-element.shape-rect.size-4-14 .sticker-content__lacre-top {
+    top: 16%;
+    transform: translate(-50%, -50%) rotate(180deg);
+}
+.sticker-element.shape-rect.size-4-14 .sticker-content__lacre-bottom {
+    top: 84%;
+    transform: translate(-50%, -50%);
+}
+
+.sticker-element.shape-rect.size-4-15 .sticker-content__lacre-top {
+    top: 15%;
+    transform: translate(-50%, -50%) rotate(180deg);
+}
+.sticker-element.shape-rect.size-4-15 .sticker-content__lacre-bottom {
+    top: 85%;
     transform: translate(-50%, -50%);
 }
 

@@ -654,8 +654,8 @@ function updateStickerPreview(config, finishObj) {
     if (DOM.stickerSvgPath) {
         DOM.stickerSvgPath.setAttribute("d", pathD);
         const isOrangeLacre = (state.category === "lacre" && (
-            (state.finish === "formato1" && (state.size === "3x6" || state.size === "4x9" || state.size === "4x10" || state.size === "4x12" || state.size === "4x14" || state.size === "4x15")) ||
-            (state.finish === "formato2" && state.size === "3x6")
+            state.finish === "formato2" ||
+            (state.finish === "formato1" && (state.size === "3x6" || state.size === "4x9" || state.size === "4x10" || state.size === "4x12" || state.size === "4x14" || state.size === "4x15"))
         ));
         if (isOrangeLacre) {
             DOM.stickerSvgPath.setAttribute("fill", "#f25a24"); // Laranja vibrante do lacre de segurança
@@ -675,8 +675,8 @@ function updateStickerPreview(config, finishObj) {
 
     // Modificar o design simulado interno
     const showDoubleTextLacre = (state.category === "lacre" && (
-        (state.finish === "formato1" && (state.size === "3x6" || state.size === "4x9" || state.size === "4x10" || state.size === "4x12" || state.size === "4x14" || state.size === "4x15")) ||
-        (state.finish === "formato2" && state.size === "3x6")
+        state.finish === "formato2" ||
+        (state.finish === "formato1" && (state.size === "3x6" || state.size === "4x9" || state.size === "4x10" || state.size === "4x12" || state.size === "4x14" || state.size === "4x15"))
     ));
     
     // Primeiro, restaurar displays padrão caso estivéssemos no modo de duplo círculo
