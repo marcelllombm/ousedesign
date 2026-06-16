@@ -309,6 +309,12 @@
 .sticker-element.shape-double-circle-asymmetric-lacre.size-4-12 .sticker-content__lacre-top {
     top: 17%;
 }
+.sticker-element.shape-double-circle-asymmetric-lacre.size-4-14 .sticker-content__lacre-top {
+    top: 15%;
+}
+.sticker-element.shape-double-circle-asymmetric-lacre.size-4-15 .sticker-content__lacre-top {
+    top: 14%;
+}
 .sticker-element.shape-double-circle-asymmetric-lacre .sticker-content__lacre-bottom {
     display: none !important;
 }
