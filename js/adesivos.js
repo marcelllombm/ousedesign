@@ -54,24 +54,18 @@ const CONFIG_DATA = {
     },
     saborValidade: {
         name: "Adesivos de Sabor/Validade",
-        sizes: ["4x5 a", "3x4 a", "4x5 b", "3x4 b"],
+        sizes: ["3x4", "4x5"],
         finishes: [
             { id: "modelo1", name: "Modelo 1", icon: "🏷️", desc: "Cabeçalho circular ondulado e corpo retangular com campos." },
-            { id: "modelo2", name: "Modelo 2", icon: "✨", desc: "Cabeçalho circular liso e corpo retangular com campos." },
-            { id: "modelo3", name: "Modelo 3", icon: "🌸", desc: "Formato retangular com bordas externas onduladas." },
-            { id: "modelo4", name: "Modelo 4", icon: "⬜", desc: "Retângulo arredondado padrão com campos internos." }
+            { id: "modelo2", name: "Modelo 2", icon: "✨", desc: "Cabeçalho circular liso e corpo retangular com campos." }
         ],
         prices: {
-            "4x5 a": { 100: 55.00, 300: 100.00, 500: 135.00, 1000: 210.00 },
-            "3x4 a": { 100: 45.00, 300: 80.00, 500: 110.00, 1000: 170.00 },
-            "4x5 b": { 100: 55.00, 300: 100.00, 500: 135.00, 1000: 210.00 },
-            "3x4 b": { 100: 45.00, 300: 80.00, 500: 110.00, 1000: 170.00 }
+            "3x4": { 100: 45.00, 300: 80.00, 500: 110.00, 1000: 170.00 },
+            "4x5": { 100: 55.00, 300: 100.00, 500: 135.00, 1000: 210.00 }
         },
         multiplier: {
             modelo1: 1.0,
-            modelo2: 1.0,
-            modelo3: 1.0,
-            modelo4: 1.0
+            modelo2: 1.0
         }
     },
     marmitas: {
@@ -284,7 +278,7 @@ function changeCategory(category) {
         state.size = "4x10";
         state.finish = "formato1";
     } else if (category === "saborValidade") {
-        state.size = "4x5 a";
+        state.size = "4x5";
         state.finish = "modelo1";
     } else if (category === "marmitas") {
         state.size = "12x8";
