@@ -282,11 +282,13 @@
 }
 
 /* Posicionamento absoluto para o formato 3x6 */
-.sticker-element.shape-double-circle-lacre .sticker-content__lacre-top {
+.sticker-element.shape-double-circle-lacre .sticker-content__lacre-top,
+.sticker-element.shape-rect.size-3-6 .sticker-content__lacre-top {
     top: 28%;
     transform: translate(-50%, -50%) rotate(180deg);
 }
-.sticker-element.shape-double-circle-lacre .sticker-content__lacre-bottom {
+.sticker-element.shape-double-circle-lacre .sticker-content__lacre-bottom,
+.sticker-element.shape-rect.size-3-6 .sticker-content__lacre-bottom {
     top: 72%;
     transform: translate(-50%, -50%);
 }

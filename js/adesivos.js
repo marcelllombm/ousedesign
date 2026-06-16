@@ -653,8 +653,11 @@ function updateStickerPreview(config, finishObj) {
     // Setar o path gerado no SVG
     if (DOM.stickerSvgPath) {
         DOM.stickerSvgPath.setAttribute("d", pathD);
-        const isDoubleCircleLacre = (state.category === "lacre" && state.finish === "formato1" && (state.size === "3x6" || state.size === "4x9" || state.size === "4x10" || state.size === "4x12" || state.size === "4x14" || state.size === "4x15"));
-        if (isDoubleCircleLacre) {
+        const isOrangeLacre = (state.category === "lacre" && (
+            (state.finish === "formato1" && (state.size === "3x6" || state.size === "4x9" || state.size === "4x10" || state.size === "4x12" || state.size === "4x14" || state.size === "4x15")) ||
+            (state.finish === "formato2" && state.size === "3x6")
+        ));
+        if (isOrangeLacre) {
             DOM.stickerSvgPath.setAttribute("fill", "#f25a24"); // Laranja vibrante do lacre de segurança
         } else if (state.category === "vinil") {
             DOM.stickerSvgPath.setAttribute("fill", "#e88d67"); // Laranja pêssego padrão da Ouse
@@ -671,7 +674,10 @@ function updateStickerPreview(config, finishObj) {
     DOM.sizeIndicatorV.textContent = `${hVal} cm`;
 
     // Modificar o design simulado interno
-    const isDoubleCircleLacre = (state.category === "lacre" && state.finish === "formato1" && (state.size === "3x6" || state.size === "4x9" || state.size === "4x10" || state.size === "4x12" || state.size === "4x14" || state.size === "4x15"));
+    const showDoubleTextLacre = (state.category === "lacre" && (
+        (state.finish === "formato1" && (state.size === "3x6" || state.size === "4x9" || state.size === "4x10" || state.size === "4x12" || state.size === "4x14" || state.size === "4x15")) ||
+        (state.finish === "formato2" && state.size === "3x6")
+    ));
     
     // Primeiro, restaurar displays padrão caso estivéssemos no modo de duplo círculo
     if (DOM.stickerLacreDouble) DOM.stickerLacreDouble.style.display = "none";
@@ -680,7 +686,7 @@ function updateStickerPreview(config, finishObj) {
     DOM.stickerDetailText.style.display = "block";
     if (DOM.stickerBadge) DOM.stickerBadge.style.display = "block";
 
-    if (isDoubleCircleLacre) {
+    if (showDoubleTextLacre) {
         if (DOM.stickerLacreDouble) DOM.stickerLacreDouble.style.display = "block";
         DOM.stickerLogoText.style.display = "none";
         DOM.stickerTypeText.style.display = "none";
