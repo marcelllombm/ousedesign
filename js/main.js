@@ -22,6 +22,19 @@ function openModal(serviceId) {
     modalDesc.textContent = data.desc;
     modalImage.style.backgroundImage = `url('${data.img}')`;
 
+    const modalBtn = document.querySelector(".modal-btn");
+    if (modalBtn) {
+        if (Number(serviceId) === 1) {
+            modalBtn.textContent = "Personalizar Online";
+            modalBtn.href = "adesivos.html";
+            modalBtn.onclick = closeModal; // close modal on click so transition is smooth if they return
+        } else {
+            modalBtn.textContent = "Solicitar Orçamento";
+            modalBtn.href = "#contato";
+            modalBtn.onclick = closeModal;
+        }
+    }
+
     modalOverlay.classList.add("active");
     document.body.classList.add("modal-open");
 

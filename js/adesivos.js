@@ -1,0 +1,669 @@
+/**
+ * js/adesivos.js - Lógica Interactiva da Página de Adesivos & Lacres
+ * Controla a calculadora de preços, mockups visuais, formulário de dados, tipo de material e integração com WhatsApp
+ */
+
+// ============================================
+// BANCO DE DADOS E CONFIGURAÇÕES DE PREÇOS
+// ============================================
+
+const CONFIG_DATA = {
+    vinil: {
+        name: "Adesivo Vinil Personalizado",
+        sizes: ["3x3", "4x4", "5x5", "6x6", "7x7", "8x8", "9x9", "10x10"],
+        finishes: [
+            { id: "redondo", name: "Redondo", icon: "⭕", desc: "Corte circular perfeito, ideal para logotipos redondos." },
+            { id: "quadrado", name: "Quadrado", icon: "⬜", desc: "Corte reto com cantos levemente arredondados." },
+            { id: "especial", name: "Corte Especial", icon: "⭐", desc: "Recorte personalizado ondulado, seguindo o contorno da arte." }
+        ],
+        prices: {
+            "3x3": { 100: 35.00, 300: 65.00, 500: 85.00, 1000: 130.00 },
+            "4x4": { 100: 45.00, 300: 85.00, 500: 115.00, 1000: 180.00 },
+            "5x5": { 100: 55.00, 300: 105.00, 500: 145.00, 1000: 230.00 },
+            "6x6": { 100: 65.00, 300: 130.00, 500: 180.00, 1000: 290.00 },
+            "7x7": { 100: 80.00, 300: 160.00, 500: 225.00, 1000: 365.00 },
+            "8x8": { 100: 95.00, 300: 195.00, 500: 275.00, 1000: 450.00 },
+            "9x9": { 100: 110.00, 300: 230.00, 500: 325.00, 1000: 540.00 },
+            "10x10": { 100: 130.00, 300: 270.00, 500: 385.00, 1000: 640.00 }
+        },
+        multiplier: {
+            redondo: 1.0,
+            quadrado: 1.0,
+            especial: 1.15 // 15% extra pelo corte especial
+        }
+    },
+    lacre: {
+        name: "Lacre Adesivo de Segurança",
+        sizes: ["3x6", "4x9", "4x10", "4x12", "4x14", "4x15"],
+        finishes: [
+            { id: "formato1", name: "Formato 1", icon: "🏷️", desc: "Retangular reto clássico, ideal para sacolas e caixas." },
+            { id: "formato2", name: "Formato 2", icon: "🔒", desc: "Com cortes de segurança adicionais que se rompem ao abrir." }
+        ],
+        prices: {
+            "3x6": { 100: 45.00, 300: 85.00, 500: 120.00, 1000: 190.00 },
+            "4x9": { 100: 60.00, 300: 120.00, 500: 170.00, 1000: 280.00 },
+            "4x10": { 100: 65.00, 300: 130.00, 500: 180.00, 1000: 300.00 },
+            "4x12": { 100: 75.00, 300: 150.00, 500: 210.00, 1000: 350.00 },
+            "4x14": { 100: 85.00, 300: 170.00, 500: 240.00, 1000: 400.00 },
+            "4x15": { 100: 90.00, 300: 180.00, 500: 255.00, 1000: 425.00 }
+        },
+        multiplier: {
+            formato1: 1.0,
+            formato2: 1.10 // 10% extra pelo corte de lacre de segurança
+        }
+    }
+};
+
+// ============================================
+// ESTADO DO CONFIGURADOR (State)
+// ============================================
+
+const state = {
+    category: "vinil", // "vinil" ou "lacre"
+    size: "5x5",
+    finish: "redondo",
+    qty: 500,
+    material: "brilho" // "brilho", "fosco", "transparente"
+};
+
+// ============================================
+// ELEMENTOS DO DOM
+// ============================================
+
+const DOM = {
+    categoryTabs: document.querySelectorAll(".category-tab"),
+    sizesGrid: document.getElementById("sizesGrid"),
+    finishesGrid: document.getElementById("finishesGrid"),
+    quantitiesGrid: document.getElementById("quantitiesGrid"),
+    
+    // Preview
+    mockupCanvas: document.getElementById("mockupCanvas"),
+    stickerElement: document.getElementById("stickerElement"),
+    stickerLogoText: document.getElementById("stickerLogoText"),
+    stickerTypeText: document.getElementById("stickerTypeText"),
+    stickerDetailText: document.getElementById("stickerDetailText"),
+    stickerBadge: document.getElementById("stickerBadge"),
+    sizeIndicatorH: document.getElementById("sizeIndicatorH"),
+    sizeIndicatorV: document.getElementById("sizeIndicatorV"),
+    materialBtns: document.querySelectorAll(".mockup-btn"),
+    
+    // SVG de Fundo Dinâmico
+    stickerSvgPath: document.getElementById("stickerSvgPath"),
+    stickerSvgDottedCircle: document.getElementById("stickerSvgDottedCircle"),
+    stickerSvgDottedRect: document.getElementById("stickerSvgDottedRect"),
+    
+    // Resumo
+    summaryProduct: document.getElementById("summaryProduct"),
+    summaryShape: document.getElementById("summaryShape"),
+    summaryMaterial: document.getElementById("summaryMaterial"),
+    summarySize: document.getElementById("summarySize"),
+    summaryQty: document.getElementById("summaryQty"),
+    
+    // Preços
+    priceTotal: document.getElementById("priceTotal"),
+    priceUnit: document.getElementById("priceUnit"),
+    
+    // Novos Campos: Seus Dados e Arte
+    userName: document.getElementById("userName"),
+    userPhone: document.getElementById("userPhone"),
+    artFile: document.getElementById("artFile"),
+    artFileNameDisplay: document.getElementById("artFileNameDisplay"),
+    artFileContainer: document.getElementById("artFileContainer"),
+    artLink: document.getElementById("artLink"),
+    artLinkContainer: document.getElementById("artLinkContainer"),
+    
+    // Form e inputs ocultos para FormSubmit
+    adesivosForm: document.getElementById("adesivosForm"),
+    hiddenCategory: document.getElementById("hiddenCategory"),
+    hiddenMaterial: document.getElementById("hiddenMaterial"),
+    hiddenPrice: document.getElementById("hiddenPrice"),
+    
+    // Botão WhatsApp
+    btnWhatsapp: document.getElementById("btnWhatsapp")
+};
+
+// ============================================
+// INICIALIZAÇÃO E EVENTOS
+// ============================================
+
+document.addEventListener("DOMContentLoaded", () => {
+    initApp();
+});
+
+function initApp() {
+    // 1. Configurar abas de categoria
+    DOM.categoryTabs.forEach(tab => {
+        tab.addEventListener("click", () => {
+            const category = tab.getAttribute("data-category");
+            if (state.category !== category) {
+                changeCategory(category);
+            }
+        });
+    });
+
+    // 2. Configurar botões de tipo de material
+    DOM.materialBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+            const material = btn.getAttribute("data-material");
+            changeMaterial(material);
+        });
+    });
+
+    // 3. Configurar Toggle para Envio da Arte
+    const artSourceRadios = document.querySelectorAll('input[name="artSource"]');
+    artSourceRadios.forEach(radio => {
+        radio.addEventListener("change", (e) => {
+            if (e.target.value === "file") {
+                DOM.artFileContainer.style.display = "block";
+                DOM.artLinkContainer.style.display = "none";
+            } else {
+                DOM.artFileContainer.style.display = "none";
+                DOM.artLinkContainer.style.display = "block";
+            }
+            render();
+        });
+    });
+
+    // 4. Configurar Exibição do Arquivo Selecionado
+    DOM.artFile.addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (file) {
+            DOM.artFileNameDisplay.textContent = `✅ Selecionado: ${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)`;
+            DOM.artFileNameDisplay.classList.add("active");
+        } else {
+            DOM.artFileNameDisplay.textContent = "Nenhum arquivo selecionado";
+            DOM.artFileNameDisplay.classList.remove("active");
+        }
+        render();
+    });
+
+    // 5. Configurar Máscara para o Telefone (WhatsApp) do usuário
+    DOM.userPhone.addEventListener("input", (e) => {
+        let val = e.target.value.replace(/\D/g, "");
+        if (val.length > 11) {
+            val = val.substring(0, 11);
+        }
+        
+        let formatted = "";
+        if (val.length > 0) {
+            formatted += "(" + val.substring(0, 2);
+        }
+        if (val.length > 2) {
+            formatted += ") " + val.substring(2, 7);
+        }
+        if (val.length > 7) {
+            formatted += "-" + val.substring(7, 11);
+        }
+        e.target.value = formatted;
+        render();
+    });
+
+    // Limpar marcações de erro ao digitar
+    DOM.userName.addEventListener("input", () => DOM.userName.classList.remove("input-error"));
+    DOM.userPhone.addEventListener("input", () => DOM.userPhone.classList.remove("input-error"));
+    DOM.artLink.addEventListener("input", () => DOM.artLink.classList.remove("input-error"));
+
+    // 6. Evento do Botão de WhatsApp (com Validação e Redirecionamento)
+    DOM.btnWhatsapp.addEventListener("click", handleOrderSubmit);
+
+    // 7. Carregar primeira categoria por padrão
+    buildCategoryOptions();
+    buildQuantitiesGrid();
+    render();
+}
+
+// ============================================
+// LÓGICA DE TRANSIÇÃO E MONTAGEM DE DOM
+// ============================================
+
+/**
+ * Altera a categoria ativa e redefine padrões
+ */
+function changeCategory(category) {
+    state.category = category;
+    
+    // Atualiza classes ativas nas abas
+    DOM.categoryTabs.forEach(tab => {
+        if (tab.getAttribute("data-category") === category) {
+            tab.classList.add("active");
+        } else {
+            tab.classList.remove("active");
+        }
+    });
+
+    // Define valores padrão para a nova categoria
+    if (category === "vinil") {
+        state.size = "5x5";
+        state.finish = "redondo";
+    } else {
+        state.size = "4x10";
+        state.finish = "formato1";
+    }
+
+    // Reconstrói as opções de tamanho e acabamento
+    buildCategoryOptions();
+    render();
+}
+
+/**
+ * Reconstrói seletores de Tamanho e Acabamento
+ */
+function buildCategoryOptions() {
+    const config = CONFIG_DATA[state.category];
+    
+    // 1. Montar Tamanhos
+    DOM.sizesGrid.innerHTML = "";
+    config.sizes.forEach(sizeVal => {
+        const optionWrapper = document.createElement("div");
+        optionWrapper.className = "chip-option";
+        
+        const uniqueId = `size_${sizeVal}`;
+        const checked = state.size === sizeVal ? "checked" : "";
+        
+        optionWrapper.innerHTML = `
+            <input type="radio" name="Tamanho" id="${uniqueId}" value="${sizeVal}" ${checked}>
+            <label for="${uniqueId}" class="chip-option__label">${sizeVal}</label>
+        `;
+        
+        DOM.sizesGrid.appendChild(optionWrapper);
+        
+        // Listener
+        optionWrapper.querySelector("input").addEventListener("change", (e) => {
+            state.size = e.target.value;
+            render();
+        });
+    });
+
+    // 2. Montar Acabamentos/Formatos
+    DOM.finishesGrid.innerHTML = "";
+    
+    // Define a classe da grid se for Lacres (apenas 2 opções, fica melhor em 2 colunas)
+    if (state.category === "lacre") {
+        DOM.finishesGrid.className = "cards-grid cards-grid--two-columns";
+    } else {
+        DOM.finishesGrid.className = "cards-grid";
+    }
+
+    config.finishes.forEach(finishVal => {
+        const cardWrapper = document.createElement("div");
+        cardWrapper.className = "card-option";
+        
+        const uniqueId = `finish_${finishVal.id}`;
+        const checked = state.finish === finishVal.id ? "checked" : "";
+        
+        cardWrapper.innerHTML = `
+            <input type="radio" name="Acabamento" id="${uniqueId}" value="${finishVal.id}" ${checked}>
+            <label for="${uniqueId}" class="card-option__label">
+                <span class="card-option__icon">${finishVal.icon}</span>
+                <span class="card-option__title">${finishVal.name}</span>
+                <span class="card-option__desc">${finishVal.desc}</span>
+            </label>
+        `;
+        
+        DOM.finishesGrid.appendChild(cardWrapper);
+        
+        // Listener
+        cardWrapper.querySelector("input").addEventListener("change", (e) => {
+            state.finish = e.target.value;
+            render();
+        });
+    });
+}
+
+/**
+ * Constrói a grade fixa de quantidades
+ */
+function buildQuantitiesGrid() {
+    const quantities = [100, 300, 500, 1000];
+    DOM.quantitiesGrid.innerHTML = "";
+    
+    quantities.forEach(qVal => {
+        const optionWrapper = document.createElement("div");
+        optionWrapper.className = "chip-option";
+        
+        const uniqueId = `qty_${qVal}`;
+        const checked = state.qty === qVal ? "checked" : "";
+        
+        optionWrapper.innerHTML = `
+            <input type="radio" name="Quantidade" id="${uniqueId}" value="${qVal}" ${checked}>
+            <label for="${uniqueId}" class="chip-option__label">${qVal} un</label>
+        `;
+        
+        DOM.quantitiesGrid.appendChild(optionWrapper);
+        
+        // Listener
+        optionWrapper.querySelector("input").addEventListener("change", (e) => {
+            state.qty = parseInt(e.target.value, 10);
+            render();
+        });
+    });
+}
+
+/**
+ * Altera o tipo de material e atualiza classe dos botões
+ */
+function changeMaterial(material) {
+    state.material = material;
+    
+    DOM.materialBtns.forEach(btn => {
+        if (btn.getAttribute("data-material") === material) {
+            btn.classList.add("active");
+        } else {
+            btn.classList.remove("active");
+        }
+    });
+
+    render();
+}
+
+// ============================================
+// ENVIO E VALIDAÇÃO DE ORÇAMENTO
+// ============================================
+
+/**
+ * Executa validações no formulário e envia dados ao WhatsApp
+ */
+function handleOrderSubmit(e) {
+    e.preventDefault();
+    
+    // Limpar erros prévios
+    DOM.userName.classList.remove("input-error");
+    DOM.userPhone.classList.remove("input-error");
+    DOM.artLink.classList.remove("input-error");
+    
+    const name = DOM.userName.value.trim();
+    const phone = DOM.userPhone.value.trim();
+    const artSourceRadio = document.querySelector('input[name="artSource"]:checked');
+    const artSource = artSourceRadio ? artSourceRadio.value : "file";
+    const file = DOM.artFile.files[0];
+    const link = DOM.artLink.value.trim();
+    
+    let isValid = true;
+    
+    // Validar Nome
+    if (!name) {
+        DOM.userName.classList.add("input-error");
+        DOM.userName.focus();
+        isValid = false;
+    }
+    
+    // Validar Telefone
+    if (!phone || phone.length < 14) {
+        DOM.userPhone.classList.add("input-error");
+        if (isValid) {
+            DOM.userPhone.focus();
+        }
+        isValid = false;
+    }
+    
+    // Validar Link se selecionado
+    if (artSource === "link" && !link) {
+        DOM.artLink.classList.add("input-error");
+        if (isValid) {
+            DOM.artLink.focus();
+        }
+        isValid = false;
+    }
+    
+    if (!isValid) {
+        return;
+    }
+    
+    // Compilar dados de orçamento
+    const config = CONFIG_DATA[state.category];
+    const activeFinishObj = config.finishes.find(f => f.id === state.finish);
+    
+    const basePrice = config.prices[state.size][state.qty];
+    const multiplier = config.multiplier[state.finish] || 1.0;
+    const totalPrice = basePrice * multiplier;
+    const formattedPrice = formatCurrency(totalPrice);
+    
+    // Configurar estado do botão (Enviando...)
+    const originalBtnHTML = DOM.btnWhatsapp.innerHTML;
+    DOM.btnWhatsapp.style.pointerEvents = "none";
+    DOM.btnWhatsapp.style.opacity = "0.7";
+    DOM.btnWhatsapp.innerHTML = `
+        <span class="spinner"></span>
+        Enviando dados e arte...
+    `;
+    
+    // Atualiza os inputs ocultos adicionais do form antes de submeter
+    if (DOM.hiddenCategory) DOM.hiddenCategory.value = config.name;
+    if (DOM.hiddenMaterial) DOM.hiddenMaterial.value = formatMaterialName(state.material);
+    if (DOM.hiddenPrice) DOM.hiddenPrice.value = formattedPrice;
+    
+    // Texto do Envio da Arte
+    let artText = "";
+    if (artSource === "file") {
+        if (file) {
+            artText = `Arquivo: ${file.name} (Enviado em anexo por e-mail)`;
+        } else {
+            artText = `Enviarei o arquivo de imagem/PDF no chat do WhatsApp`;
+        }
+    } else {
+        artText = `Link da arte (Canva/Drive): ${link}`;
+    }
+    
+    // Função auxiliar para disparar o WhatsApp
+    const openWhatsApp = () => {
+        // Restaurar botão
+        DOM.btnWhatsapp.style.pointerEvents = "auto";
+        DOM.btnWhatsapp.style.opacity = "1";
+        DOM.btnWhatsapp.innerHTML = originalBtnHTML;
+        
+        // Mensagem formatada substituindo emojis por "--" e asteriscos removidos
+        const msg = `Olá, OuseDesign! Gostaria de encomendar adesivos com os seguintes detalhes:
+
+-- Nome: ${name}
+-- WhatsApp: ${phone}
+
+-- Produto: ${config.name}
+-- Tamanho: ${state.size} cm
+-- Acabamento: ${activeFinishObj ? activeFinishObj.name : "-"}
+-- Material: ${formatMaterialName(state.material)}
+-- Quantidade: ${state.qty} unidades
+-- Preço Estimado: ${formattedPrice}
+
+-- Arte do Produto: 
+${artText}
+
+Podemos dar andamento no meu pedido?`;
+
+        const whatsappPhone = "5582993125895";
+        const wpUrl = `https://wa.me/${whatsappPhone}?text=${encodeURIComponent(msg)}`;
+        window.open(wpUrl, "_blank");
+    };
+    
+    // Submeter formulário nativamente usando o target hidden iframe
+    if (DOM.adesivosForm) {
+        try {
+            DOM.adesivosForm.submit();
+        } catch (e) {
+            console.error("Form submit error", e);
+        }
+    }
+    
+    // Aguarda um pequeno delay para a transmissão e redireciona para o WhatsApp
+    setTimeout(() => {
+        openWhatsApp();
+    }, 2000);
+}
+
+// ============================================
+// ATUALIZAÇÃO DA TELA (Render)
+// ============================================
+
+function render() {
+    const config = CONFIG_DATA[state.category];
+    const activeFinishObj = config.finishes.find(f => f.id === state.finish);
+    
+    // 1. Atualizar textos de resumo
+    DOM.summaryProduct.textContent = config.name;
+    DOM.summaryShape.textContent = activeFinishObj ? activeFinishObj.name : "-";
+    DOM.summaryMaterial.textContent = formatMaterialName(state.material);
+    DOM.summarySize.textContent = `${state.size} cm`;
+    DOM.summaryQty.textContent = `${state.qty} unidades`;
+
+    // 2. Calcular Preços
+    const basePrice = config.prices[state.size][state.qty];
+    const multiplier = config.multiplier[state.finish] || 1.0;
+    const totalPrice = basePrice * multiplier;
+    const unitPrice = totalPrice / state.qty;
+
+    // Formatar como Real R$
+    DOM.priceTotal.textContent = formatCurrency(totalPrice);
+    DOM.priceUnit.textContent = `(${formatCurrency(unitPrice)} por unidade)`;
+
+    // 3. Atualizar o Preview Visual do Adesivo
+    updateStickerPreview(config, activeFinishObj);
+}
+
+/**
+ * Gera o caminho SVG para o corte especial (Scallop/Ondulado de 16 ondas)
+ */
+function generateScallopPath(centerX, centerY, baseRadius, amplitude, scallopsCount) {
+    let path = [];
+    const steps = 180;
+    for (let i = 0; i <= steps; i++) {
+        const theta = (i / steps) * 2 * Math.PI;
+        const r = baseRadius + amplitude * Math.cos(scallopsCount * theta);
+        const x = centerX + r * Math.cos(theta);
+        const y = centerY + r * Math.sin(theta);
+        if (i === 0) {
+            path.push(`M ${x.toFixed(2)} ${y.toFixed(2)}`);
+        } else {
+            path.push(`L ${x.toFixed(2)} ${y.toFixed(2)}`);
+        }
+    }
+    path.push("Z");
+    return path.join(" ");
+}
+
+/**
+ * Ajusta formas, dimensões e design do adesivo simulado
+ */
+function updateStickerPreview(config, finishObj) {
+    // Separamos largura e altura do tamanho (ex: "5x5" -> width=5, height=5; "3x6" -> width=3, height=6)
+    const [wVal, hVal] = state.size.split("x").map(Number);
+    
+    // Ajustar escala visual para caber proporcionalmente no canvas
+    const maxVal = Math.max(wVal, hVal);
+    let scalePercent = 60; // escala inicial
+    
+    if (state.category === "vinil") {
+        scalePercent = 35 + ((maxVal - 3) / 7) * 35;
+    } else {
+        scalePercent = 50 + ((maxVal - 6) / 9) * 35;
+    }
+    
+    DOM.stickerElement.style.width = `${scalePercent}%`;
+    DOM.stickerElement.style.aspectRatio = `${wVal} / ${hVal}`;
+    
+    // Atualizar as classes de formato do elemento
+    DOM.stickerElement.className = "sticker-element"; // Reset
+    
+    let pathD = "";
+    
+    // Resetar visibilidade das linhas pontilhadas
+    if (DOM.stickerSvgDottedCircle) DOM.stickerSvgDottedCircle.style.display = "none";
+    if (DOM.stickerSvgDottedRect) DOM.stickerSvgDottedRect.style.display = "none";
+
+    // Adiciona classe de formato/acabamento
+    if (state.category === "vinil") {
+        if (state.finish === "redondo") {
+            DOM.stickerElement.classList.add("shape-circle");
+            pathD = "M 50 5 C 74.85 5 95 25.15 95 50 C 95 74.85 74.85 95 50 95 C 25.15 95 5 74.85 5 50 C 5 25.15 25.15 5 50 5 Z";
+            if (DOM.stickerSvgDottedCircle) {
+                DOM.stickerSvgDottedCircle.style.display = "block";
+                DOM.stickerSvgDottedCircle.setAttribute("r", "36");
+            }
+        } else if (state.finish === "quadrado") {
+            DOM.stickerElement.classList.add("shape-square");
+            pathD = "M 17 5 L 83 5 A 12 12 0 0 1 95 17 L 95 83 A 12 12 0 0 1 83 95 L 17 95 A 12 12 0 0 1 5 83 L 5 17 A 12 12 0 0 1 17 5 Z";
+            if (DOM.stickerSvgDottedRect) DOM.stickerSvgDottedRect.style.display = "block";
+        } else if (state.finish === "especial") {
+            DOM.stickerElement.classList.add("shape-special-cut");
+            // Gera o contorno ondulado / festonê como na referência do cliente (16 lóbulos/ondas)
+            pathD = generateScallopPath(50, 50, 41, 3.8, 16);
+            if (DOM.stickerSvgDottedCircle) {
+                DOM.stickerSvgDottedCircle.style.display = "block";
+                DOM.stickerSvgDottedCircle.setAttribute("r", "32"); // Um pouco menor para ficar concêntrico com as ondas
+            }
+        }
+    } else {
+        if (state.finish === "formato1") {
+            DOM.stickerElement.classList.add("shape-rect");
+            pathD = "M 5 5 L 95 5 A 4 4 0 0 1 99 9 L 99 91 A 4 4 0 0 1 95 95 L 5 95 A 4 4 0 0 1 1 91 L 1 9 A 4 4 0 0 1 5 5 Z";
+        } else if (state.finish === "formato2") {
+            DOM.stickerElement.classList.add("shape-rect-lacre");
+            pathD = "M 8 5 L 92 5 A 8 8 0 0 1 100 13 L 100 87 A 8 8 0 0 1 92 95 L 8 95 A 8 8 0 0 1 0 87 L 0 13 A 8 8 0 0 1 8 5 Z";
+        }
+    }
+
+    // Setar o path gerado no SVG
+    if (DOM.stickerSvgPath) {
+        DOM.stickerSvgPath.setAttribute("d", pathD);
+        if (state.category === "vinil") {
+            DOM.stickerSvgPath.setAttribute("fill", "#e88d67"); // Laranja pêssego padrão da Ouse
+        } else {
+            DOM.stickerSvgPath.setAttribute("fill", "#ffffff"); // Lacres brancos por padrão
+        }
+    }
+
+    // Adiciona classe correspondente ao material selecionado
+    DOM.stickerElement.classList.add(`material-${state.material}`);
+
+    // Atualizar réguas de tamanho lateral
+    DOM.sizeIndicatorH.textContent = `${wVal} cm`;
+    DOM.sizeIndicatorV.textContent = `${hVal} cm`;
+
+    // Modificar o design simulado interno
+    if (state.category === "vinil") {
+        if (state.finish === "especial") {
+            DOM.stickerLogoText.innerHTML = "SUA ARTE<br>AQUI";
+            DOM.stickerTypeText.style.display = "none";
+            DOM.stickerDetailText.style.display = "none";
+            if (DOM.stickerBadge) DOM.stickerBadge.style.display = "none";
+        } else {
+            DOM.stickerLogoText.innerHTML = "Sua <span>Marca</span>";
+            DOM.stickerTypeText.textContent = "PRODUTO PREMIUM";
+            DOM.stickerDetailText.textContent = `Adesivo ${finishObj ? finishObj.name : ""}`;
+            DOM.stickerTypeText.style.display = "block";
+            DOM.stickerDetailText.style.display = "block";
+            if (DOM.stickerBadge) {
+                DOM.stickerBadge.style.display = "block";
+                DOM.stickerBadge.style.backgroundColor = "var(--color-blue)";
+            }
+        }
+    } else {
+        DOM.stickerLogoText.innerHTML = "🔒 SECURITY SEAL";
+        DOM.stickerTypeText.textContent = "Lacre de Segurança";
+        DOM.stickerDetailText.textContent = "NÃO ACEITAR SE ROMPIDO";
+        DOM.stickerTypeText.style.display = "block";
+        DOM.stickerDetailText.style.display = "block";
+        if (DOM.stickerBadge) {
+            DOM.stickerBadge.style.display = "block";
+            DOM.stickerBadge.style.backgroundColor = "#e25c5c"; // crachá vermelho para lacres
+        }
+    }
+}
+
+/**
+ * Formata o identificador do material para exibição amigável
+ */
+function formatMaterialName(mat) {
+    if (mat === "brilho") return "Vinil Brilho";
+    if (mat === "fosco") return "Vinil Fosco";
+    if (mat === "transparente") return "Vinil Transparente";
+    return mat;
+}
+
+/**
+ * Formata número em moeda brasileira R$
+ */
+function formatCurrency(val) {
+    return val.toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+    });
+}

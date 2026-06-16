@@ -464,3 +464,93 @@
         gap: 40px;
     }
 }
+
+/* =====================================================
+   8. DROPDOWN E SUBMENU - Nossos Serviços
+   ===================================================== */
+
+/* Desktop Dropdown Styles */
+@media (min-width: 1024px) {
+    .header__nav-item-dropdown {
+        position: relative;
+        padding-bottom: 10px; /* Ajuda a manter a área de hover ativa */
+        margin-bottom: -10px;
+    }
+
+    .header__dropdown-menu {
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        transform: translateX(-50%) translateY(10px);
+        background: var(--glass-bg);
+        backdrop-filter: var(--glass-blur);
+        -webkit-backdrop-filter: var(--glass-blur);
+        box-shadow: var(--shadow-md);
+        border-radius: var(--radius-md);
+        list-style: none;
+        padding: 8px 0;
+        min-width: 220px;
+        opacity: 0;
+        visibility: hidden;
+        transition: 
+            opacity var(--transition-base),
+            transform var(--transition-base),
+            visibility var(--transition-base);
+        z-index: 1000;
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        display: flex;
+        flex-direction: column;
+    }
+
+    .header__dropdown-menu li a {
+        display: block;
+        padding: 10px 20px;
+        color: var(--color-navy);
+        font-size: 0.9rem;
+        font-weight: 600;
+        transition: all var(--transition-fast);
+        text-align: left;
+    }
+
+    .header__dropdown-menu li a:hover {
+        background: rgba(245, 166, 35, 0.1);
+        color: var(--color-orange);
+        padding-left: 24px;
+    }
+
+    /* Mostrar dropdown no hover/focus-within */
+    .header__nav-item-dropdown:hover .header__dropdown-menu,
+    .header__nav-item-dropdown:focus-within .header__dropdown-menu {
+        opacity: 1;
+        visibility: visible;
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+/* Mobile Submenu Styles */
+.header__nav-overlay-submenu {
+    list-style: none;
+    padding-left: 0;
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.header__nav-overlay-sublink {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 1.25rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color var(--transition-fast);
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+}
+
+.header__nav-overlay-sublink:hover {
+    color: var(--color-orange);
+    background: rgba(255, 255, 255, 0.05);
+}
+

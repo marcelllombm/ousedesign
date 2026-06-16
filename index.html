@@ -34,7 +34,13 @@
         <!-- Navegação Desktop (visível apenas em 1024px+) -->
         <nav class="header__nav-desktop" aria-label="Navegação principal">
             <ul class="header__nav-list-desktop">
-                <li><a href="#servicos" class="header__nav-link">Nossos Serviços</a></li>
+                <li class="header__nav-item-dropdown">
+                    <a href="#servicos" class="header__nav-link">Nossos Serviços</a>
+                    <ul class="header__dropdown-menu">
+                        <li><a href="#servicos">Ver Todos os Serviços</a></li>
+                        <li><a href="adesivos.html">Adesivos & Lacres</a></li>
+                    </ul>
+                </li>
                 <li><a href="#depoimentos" class="header__nav-link">Depoimentos</a></li>
                 <li><a href="#contato" class="header__nav-link">Fale Conosco</a></li>
             </ul>
@@ -57,7 +63,13 @@
         aria-hidden="true">
         <div class="header__nav-overlay-inner">
             <ul class="header__nav-list-overlay">
-                <li><a href="#servicos" class="header__nav-overlay-link">Nossos Serviços</a></li>
+                <li>
+                    <a href="#servicos" class="header__nav-overlay-link">Nossos Serviços</a>
+                    <ul class="header__nav-overlay-submenu">
+                        <li><a href="#servicos" class="header__nav-overlay-link header__nav-overlay-sublink">Ver Todos</a></li>
+                        <li><a href="adesivos.html" class="header__nav-overlay-link header__nav-overlay-sublink" style="color: var(--color-orange)">Adesivos & Lacres</a></li>
+                    </ul>
+                </li>
                 <li><a href="#depoimentos" class="header__nav-overlay-link">Depoimentos</a></li>
                 <li><a href="#contato" class="header__nav-overlay-link">Fale Conosco</a></li>
             </ul>

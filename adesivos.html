@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="OuseDesign - Personalize seus adesivos de vinil e lacres de segurança online. Calcule preços em tempo real e envie seu pedido via WhatsApp." />
+    <title>Adesivos & Lacres Personalizados - OuseDesign</title>
+
+    <!-- CSS Externo -->
+    <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+    <!-- ============================================
+             HEADER - Cabeçalho Fixo com Navegação
+             ============================================ -->
+    <header class="header">
+        <!-- Botão Hambúrguer (Mobile) -->
+        <button class="header__menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="navOverlay">
+            <span class="header__menu-toggle-line"></span>
+            <span class="header__menu-toggle-line"></span>
+            <span class="header__menu-toggle-line"></span>
+            <span class="header__menu-close">✕</span>
+        </button>
+
+        <!-- Logo Centralizado -->
+        <a href="index.html" class="header__logo" aria-label="OuseDesign - Página inicial">
+            <img src="assets/img/logo.png" alt="OuseDesign" class="header__logo-img" />
+            <span class="header__logo-tagline">da sua festa à sua marca.</span>
+        </a>
+
+        <!-- Navegação Desktop -->
+        <nav class="header__nav-desktop" aria-label="Navegação principal">
+            <ul class="header__nav-list-desktop">
+                <li class="header__nav-item-dropdown">
+                    <a href="index.html#servicos" class="header__nav-link" style="color: var(--color-orange)">Nossos Serviços</a>
+                    <ul class="header__dropdown-menu">
+                        <li><a href="index.html#servicos">Ver Todos os Serviços</a></li>
+                        <li><a href="#">Adesivos & Lacres</a></li>
+                    </ul>
+                </li>
+                <li><a href="index.html#depoimentos" class="header__nav-link">Depoimentos</a></li>
+                <li><a href="index.html#contato" class="header__nav-link">Fale Conosco</a></li>
+            </ul>
+        </nav>
+
+        <!-- CTA à Direita -->
+        <a href="https://wa.me/5582993125895" class="header__cta" aria-label="Fale conosco pelo WhatsApp"
+            target="_blank" rel="noopener">
+            <svg class="header__cta-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"
+                aria-hidden="true">
+                <path
+                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+            </svg>
+            <span>Orçamento</span>
+        </a>
+    </header>
+
+    <!-- Overlay de Navegação Mobile -->
+    <nav class="header__nav-overlay" id="navOverlay" role="navigation" aria-label="Menu de navegação mobile"
+        aria-hidden="true">
+        <div class="header__nav-overlay-inner">
+            <ul class="header__nav-list-overlay">
+                <li>
+                    <a href="index.html#servicos" class="header__nav-overlay-link">Nossos Serviços</a>
+                    <ul class="header__nav-overlay-submenu">
+                        <li><a href="index.html#servicos" class="header__nav-overlay-link header__nav-overlay-sublink">Ver Todos</a></li>
+                        <li><a href="#" class="header__nav-overlay-link header__nav-overlay-sublink" style="color: var(--color-orange)">Adesivos & Lacres</a></li>
+                    </ul>
+                </li>
+                <li><a href="index.html#depoimentos" class="header__nav-overlay-link">Depoimentos</a></li>
+                <li><a href="index.html#contato" class="header__nav-overlay-link">Fale Conosco</a></li>
+            </ul>
+            <a href="https://wa.me/5582993125895" class="header__nav-overlay-cta" target="_blank" rel="noopener">
+                <svg class="header__cta-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"
+                    aria-hidden="true">
+                    <path
+                        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                </svg>
+                <span>Orçamento</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- ============================================
+             MAIN - Hero Minimalista
+             ============================================ -->
+    <main role="main">
+        <section class="adesivos-hero">
+            <div class="container">
+                <h1 class="adesivos-hero__title">Adesivos & Lacres Personalizados</h1>
+                <p class="adesivos-hero__subtitle">
+                    Configure o tamanho, formato e quantidade dos seus adesivos e simule os valores na hora para fazer o seu pedido.
+                </p>
+            </div>
+        </section>
+
+        <!-- ============================================
+                 CONFIGURADOR INTERATIVO
+                 ============================================ -->
+        <section class="configurator-wrapper">
+            <div class="container">
+                <div class="configurator-container">
+                    
+                    <!-- Coluna da Esquerda: Preview do Produto -->
+                    <div class="preview-sticky">
+                        <div class="preview-box">
+                            <h2 class="preview-box__title">Simulação Visual</h2>
+                            
+                            <!-- Canvas do Mockup -->
+                            <div class="mockup-canvas bg-box" id="mockupCanvas">
+                                <!-- Elemento do Adesivo -->
+                                <div class="sticker-element shape-circle" id="stickerElement">
+                                    <!-- SVG de Fundo Dinâmico para Formas Recortadas -->
+                                    <svg class="sticker-svg-bg" viewBox="0 0 100 100" preserveAspectRatio="none">
+                                        <path id="stickerSvgPath" d="" />
+                                        <circle id="stickerSvgDottedCircle" cx="50" cy="50" r="36" stroke="white" stroke-dasharray="2,2" fill="none" stroke-width="1.5" display="none" />
+                                        <rect id="stickerSvgDottedRect" x="10" y="10" width="80" height="80" rx="8" stroke="white" stroke-dasharray="2,2" fill="none" stroke-width="1.5" display="none" />
+                                    </svg>
+
+                                    <div class="sticker-content">
+                                        <div class="sticker-content__badge" id="stickerBadge">Premium</div>
+                                        <div class="sticker-content__logo" id="stickerLogoText">Sua <span>Marca</span></div>
+                                        <div class="sticker-content__tagline" id="stickerTypeText">QUALIDADE MÁXIMA</div>
+                                        <div class="sticker-content__tagline" id="stickerDetailText">Vinil Autocolante</div>
+                                    </div>
+
+                                    <!-- Canto Dobrado (Efeito Peel-off) -->
+                                    <div class="peeled-corner" id="peeledCorner"></div>
+                                </div>
+
+                                <!-- Réguas Dinâmicas -->
+                                <div class="size-indicator-h" id="sizeIndicatorH">5 cm</div>
+                                <div class="size-indicator-v" id="sizeIndicatorV">5 cm</div>
+                            </div>
+
+                            <!-- Tipo de Material -->
+                            <p class="summary-item__label" style="font-size: 0.8rem; margin-bottom: 8px;">Tipo de Material Adesivo:</p>
+                            <div class="mockup-controls">
+                                <button type="button" class="mockup-btn active" data-material="brilho">Vinil Brilho</button>
+                                <button type="button" class="mockup-btn" data-material="fosco">Vinil Fosco</button>
+                                <button type="button" class="mockup-btn" data-material="transparente">Transparente</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Coluna da Direita: Seletores de Configuração -->
+                    <form class="config-panel" id="adesivosForm" action="https://formsubmit.co/0eef4449411a3295fdf05739b1778e64" method="POST" enctype="multipart/form-data" target="uploadIframe">
+                        
+                        <!-- Passo 1: Categoria -->
+                        <div class="config-section">
+                            <h3 class="config-section__title">
+                                <span class="config-section__number">1</span>
+                                Categoria do Produto
+                            </h3>
+                            <div class="category-tabs">
+                                <button type="button" class="category-tab active" data-category="vinil">Adesivo Vinil</button>
+                                <button type="button" class="category-tab" data-category="lacre">Lacres</button>
+                            </div>
+                        </div>
+
+                        <!-- Passo 2: Acabamento/Formato -->
+                        <div class="config-section">
+                            <h3 class="config-section__title">
+                                <span class="config-section__number">2</span>
+                                Acabamento & Corte
+                            </h3>
+                            <div id="finishesGrid" class="cards-grid">
+                                <!-- Injetado dinamicamente via JS -->
+                            </div>
+                        </div>
+
+                        <!-- Passo 3: Tamanho -->
+                        <div class="config-section">
+                            <h3 class="config-section__title">
+                                <span class="config-section__number">3</span>
+                                Dimensões (Tamanho)
+                            </h3>
+                            <div id="sizesGrid" class="chips-grid">
+                                <!-- Injetado dinamicamente via JS -->
+                            </div>
+                        </div>
+
+                        <!-- Passo 4: Quantidade -->
+                        <div class="config-section">
+                            <h3 class="config-section__title">
+                                <span class="config-section__number">4</span>
+                                Quantidade de Unidades
+                            </h3>
+                            <div id="quantitiesGrid" class="chips-grid chips-grid--quantities">
+                                <!-- Injetado dinamicamente via JS -->
+                            </div>
+                        </div>
+
+                        <!-- Hidden inputs para enviar no FormSubmit -->
+                        <input type="hidden" name="Categoria" id="hiddenCategory" value="Adesivo Vinil" />
+                        <input type="hidden" name="Material" id="hiddenMaterial" value="Vinil Brilho" />
+                        <input type="hidden" name="Preco_Estimado" id="hiddenPrice" value="" />
+
+                        <!-- Passo 5: Identificação e Arte -->
+                        <div class="config-section">
+                            <h3 class="config-section__title">
+                                <span class="config-section__number">5</span>
+                                Seus Dados & Envio da Arte
+                            </h3>
+                            <div class="user-details-form">
+                                <div class="form-group-grid">
+                                    <div class="form-group">
+                                        <label for="userName" class="form-label-bold">Seu Nome</label>
+                                        <input type="text" id="userName" name="Nome" class="form-input-text" placeholder="Nome completo" required />
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="userPhone" class="form-label-bold">Seu WhatsApp</label>
+                                        <input type="tel" id="userPhone" name="WhatsApp" class="form-input-text" placeholder="(82) 99999-9999" required />
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label-bold">Como deseja enviar sua arte?</label>
+                                    <div class="art-toggle-grid">
+                                        <label class="chip-option">
+                                            <input type="radio" name="artSource" value="file" checked />
+                                            <span class="chip-option__label">📁 Enviar Arquivo</span>
+                                        </label>
+                                        <label class="chip-option">
+                                            <input type="radio" name="artSource" value="link" />
+                                            <span class="chip-option__label">🔗 Link do Canva</span>
+                                        </label>
+                                    </div>
+
+                                    <!-- Campo para upload de arquivo -->
+                                    <div class="art-upload-box" id="artFileContainer">
+                                        <label for="artFile" class="art-upload-trigger">
+                                            <span class="art-upload-icon">📤</span>
+                                            <span class="art-upload-title">Escolher arquivo (PNG, JPG, PDF)</span>
+                                            <span class="art-upload-subtitle">Tamanho máximo de 15MB</span>
+                                        </label>
+                                        <input type="file" id="artFile" name="attachment" class="art-file-input" accept=".png,.jpg,.jpeg,.pdf" />
+                                        <div id="artFileNameDisplay" class="art-file-name">Nenhum arquivo selecionado</div>
+                                    </div>
+
+                                    <!-- Campo para link do Canva ou Drive -->
+                                    <div class="art-link-box" id="artLinkContainer" style="display: none;">
+                                        <input type="url" id="artLink" name="artLink" class="form-input-text" placeholder="Cole o link do Canva ou Drive aqui" />
+                                        <span class="art-input-tip">Certifique-se de que o link esteja público para edição ou visualização.</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Painel de Preço e Resumo -->
+                        <div class="config-section" style="border-left: 4px solid var(--color-orange);">
+                            <h3 class="config-section__title" style="margin-bottom: 12px;">Resumo do Orçamento</h3>
+                            
+                            <div class="summary-box">
+                                <div class="summary-list">
+                                    <div class="summary-item">
+                                        <span class="summary-item__label">Produto:</span>
+                                        <span class="summary-item__value" id="summaryProduct">Adesivo Vinil Personalizado</span>
+                                    </div>
+                                    <div class="summary-item">
+                                        <span class="summary-item__label">Acabamento/Formato:</span>
+                                        <span class="summary-item__value" id="summaryShape">Redondo</span>
+                                    </div>
+                                    <div class="summary-item">
+                                        <span class="summary-item__label">Material:</span>
+                                        <span class="summary-item__value" id="summaryMaterial">Vinil Brilho</span>
+                                    </div>
+                                    <div class="summary-item">
+                                        <span class="summary-item__label">Tamanho:</span>
+                                        <span class="summary-item__value" id="summarySize">5x5 cm</span>
+                                    </div>
+                                    <div class="summary-item">
+                                        <span class="summary-item__label">Quantidade:</span>
+                                        <span class="summary-item__value" id="summaryQty">500 unidades</span>
+                                    </div>
+                                </div>
+
+                                <div class="price-display">
+                                    <span class="price-display__label">Valor Estimado:</span>
+                                    <div class="price-display__wrapper">
+                                        <div class="price-display__total" id="priceTotal">R$ 145,00</div>
+                                        <div class="price-display__unit" id="priceUnit">(R$ 0,29 por unidade)</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <a href="#" id="btnWhatsapp" class="btn-whatsapp-order" target="_blank" rel="noopener">
+                                <svg class="btn-whatsapp-order__icon" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                                </svg>
+                                Enviar Pedido via WhatsApp
+                            </a>
+                            
+                            <p class="order-notice">
+                                Você poderá enviar sua arte (logotipo ou imagem) no chat do WhatsApp após clicar no botão acima.
+                            </p>
+
+                            <div class="extra-info">
+                                <div class="info-item">
+                                    <span class="info-item__icon">⏱️</span>
+                                    <span>Prazo de produção: 3 a 5 dias úteis.</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-item__icon">📍</span>
+                                    <span>Retirada física no Residencial Agreste - Arapiraca/AL.</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================
+                 INFORMAÇÕES ADICIONAIS E PRODUÇÃO
+                 ============================================ -->
+        <section class="production-details">
+            <div class="container">
+                <div class="details-grid">
+                    <div class="detail-card">
+                        <span class="detail-card__icon">🎨</span>
+                        <h4 class="detail-card__title">Sua Arte Pronta</h4>
+                        <p class="detail-card__text">
+                            Aceitamos arquivos em PDF, PNG, JPG ou CorelDraw. Se não tiver arte, nos envie seu logo e nós organizamos a montagem básica na cartela para você.
+                        </p>
+                    </div>
+                    <div class="detail-card">
+                        <span class="detail-card__icon">✂️</span>
+                        <h4 class="detail-card__title">Recorte Eletrônico</h4>
+                        <p class="detail-card__text">
+                            Nossos adesivos e lacres já vêm cortados individualmente ou em cartelas com meio-corte. Pronto para destacar e colar na sua embalagem.
+                        </p>
+                    </div>
+                    <div class="detail-card">
+                        <span class="detail-card__icon">💧</span>
+                        <h4 class="detail-card__title">Alta Resistência</h4>
+                        <p class="detail-card__text">
+                            Produzidos em vinil autoadesivo resistente. Perfeitos para produtos refrigerados, potes de geleia, bolos no pote, caixas de entrega e muito mais.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ============================================
+             FOOTER - Mapa do Google
+             ============================================ -->
+    <section class="mapa-google">
+        <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d245.80371762348176!2d-36.694725339931104!3d-9.693032233892533!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x7067f30796ac9bf%3A0x3c27e33fe7037942!2sOuseDesign!5e0!3m2!1spt-PT!2sbr!4v1779564781281!5m2!1spt-PT!2sbr"
+            width="100%" height="450" style="border: 0" allowfullscreen="" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </section>
+
+    <!-- ============================================
+             FOOTER - Rodapé Final
+             ============================================ -->
+    <footer class="footer-bottom">
+        <div class="footer-bottom-inner">
+            <div class="footer-logo-wrapper">
+                <img src="assets/img/logofooter.png" alt="OuseDesign" class="footer-logo" />
+                <span class="footer-logo-tagline">da sua festa à sua marca.</span>
+            </div>
+
+            <div class="footer-social">
+                <span class="footer-social-title">Siga-nos nas redes</span>
+                <div class="footer-social-icons">
+                    <a href="https://www.instagram.com/ousedesign.online" class="footer-social-link"
+                        aria-label="Instagram" target="_blank" rel="noopener">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                        </svg>
+                    </a>
+                    <a href="https://www.facebook.com/ousedesign.online" class="footer-social-link"
+                        aria-label="Facebook" target="_blank" rel="noopener">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <p class="footer-copyright">
+                © 2026 <span class="footer-brand">OuseDesign</span>. Todos os direitos reservados.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Hidden target iframe for file uploads to prevent page reload -->
+    <iframe name="uploadIframe" id="uploadIframe" style="display: none;"></iframe>
+
+    <!-- ============================================
+             SCRIPTS - JavaScript
+             ============================================ -->
+    <script src="js/main.js" defer></script>
+    <script src="js/adesivos.js" defer></script>
+</body>
+
+</html>
