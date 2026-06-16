@@ -36,7 +36,7 @@ const CONFIG_DATA = {
         name: "Lacre Adesivo de Segurança",
         sizes: ["3x6", "4x9", "4x10", "4x12", "4x14", "4x15"],
         finishes: [
-            { id: "formato1", name: "Formato 1", icon: "🔒", desc: "Corte especial em adesivo vinil (não é papel)." },
+            { id: "formato1", name: "Formato 1", icon: "🔒", desc: "Acabamento especial em adesivo vinil" },
             { id: "formato2", name: "Formato 2", icon: "🏷️", desc: "Retangular reto clássico, ideal para sacolas e caixas." }
         ],
         prices: {
