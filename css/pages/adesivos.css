@@ -507,6 +507,15 @@
     border-color: var(--color-navy);
 }
 
+.mockup-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    background: #e1e4e6;
+    color: var(--text-light);
+    border-color: transparent;
+    pointer-events: none;
+}
+
 /* =====================================================
    4. COLUNA DA DIREITA: PAINEL DE CONFIGURAÇÃO
    ===================================================== */
