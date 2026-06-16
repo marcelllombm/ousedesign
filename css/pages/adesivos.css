@@ -242,6 +242,15 @@
     display: none !important;
 }
 
+.sticker-element.shape-double-circle-asymmetric-lacre {
+    width: 50%;
+    aspect-ratio: 4 / 10;
+}
+
+.sticker-element.shape-double-circle-asymmetric-lacre::before {
+    display: none !important;
+}
+
 /* Container para os textos nos dois círculos */
 .sticker-content__lacre-double {
     position: relative;
@@ -290,6 +299,15 @@
 .sticker-element.shape-double-circle-long-lacre .sticker-content__lacre-bottom {
     top: 75%;
     transform: translate(-50%, -50%);
+}
+
+/* Posicionamento absoluto para o formato assimétrico (4x10) */
+.sticker-element.shape-double-circle-asymmetric-lacre .sticker-content__lacre-top {
+    top: 20%;
+    transform: translate(-50%, -50%); /* Sem rotação */
+}
+.sticker-element.shape-double-circle-asymmetric-lacre .sticker-content__lacre-bottom {
+    display: none !important;
 }
 
 @media (max-width: 480px) {
