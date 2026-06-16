@@ -17,14 +17,14 @@ const CONFIG_DATA = {
             { id: "especial", name: "Corte Especial", icon: "⭐", desc: "Recorte personalizado ondulado, seguindo o contorno da arte." }
         ],
         prices: {
-            "3x3": { 100: 35.00, 300: 65.00, 500: 85.00, 1000: 130.00 },
-            "4x4": { 100: 45.00, 300: 85.00, 500: 115.00, 1000: 180.00 },
-            "5x5": { 100: 55.00, 300: 105.00, 500: 145.00, 1000: 230.00 },
-            "6x6": { 100: 65.00, 300: 130.00, 500: 180.00, 1000: 290.00 },
-            "7x7": { 100: 80.00, 300: 160.00, 500: 225.00, 1000: 365.00 },
-            "8x8": { 100: 95.00, 300: 195.00, 500: 275.00, 1000: 450.00 },
-            "9x9": { 100: 110.00, 300: 230.00, 500: 325.00, 1000: 540.00 },
-            "10x10": { 100: 130.00, 300: 270.00, 500: 385.00, 1000: 640.00 }
+            "3x3": { 100: 26.00, 300: 39.00, 500: 52.00, 1000: 65.00 },
+            "4x4": { 100: 28.00, 300: 50.00, 500: 58.00, 1000: 100.00 },
+            "5x5": { 100: 36.00, 300: 56.00, 500: 75.00, 1000: 142.00 },
+            "6x6": { 100: 42.00, 300: 66.00, 500: 120.00, 1000: 230.00 },
+            "7x7": { 100: 49.00, 300: 91.00, 500: 148.00, 1000: 292.00 },
+            "8x8": { 100: 58.00, 300: 118.00, 500: 188.00, 1000: 375.00 },
+            "9x9": { 100: 64.00, 300: 148.00, 500: 243.00, 1000: 485.00 },
+            "10x10": { 100: 73.00, 300: 182.00, 500: 295.00, 1000: 595.00 }
         },
         multiplier: {
             redondo: 1.0,
@@ -56,8 +56,8 @@ const CONFIG_DATA = {
         name: "Adesivos de Sabor/Validade",
         sizes: ["3x4", "4x5"],
         finishes: [
-            { id: "modelo1", name: "Modelo 1", icon: "🏷️", desc: "Cabeçalho circular ondulado e corpo retangular com campos." },
-            { id: "modelo2", name: "Modelo 2", icon: "✨", desc: "Cabeçalho circular liso e corpo retangular com campos." }
+            { id: "modelo1", name: "Modelo 1", icon: `<svg viewBox="0 0 100 100" style="width: 28px; height: 28px; fill: #f25a24; stroke: #48168f; stroke-width: 5; display: inline-block; vertical-align: middle;"><path d="M 10,45 A 40,40 0 0,1 90,45 L 90,90 A 5,5 0 0,1 85,95 L 15,95 A 5,5 0 0,1 10,90 Z" /><line x1="25" y1="65" x2="75" y2="65" stroke="#ffffff" stroke-width="4" stroke-linecap="round" /><line x1="25" y1="80" x2="75" y2="80" stroke="#ffffff" stroke-width="4" stroke-linecap="round" /></svg>`, desc: "Cabeçalho circular ondulado e corpo retangular com campos." },
+            { id: "modelo2", name: "Modelo 2", icon: `<svg viewBox="0 0 100 100" style="width: 28px; height: 28px; fill: #f25a24; stroke: #48168f; stroke-width: 5; display: inline-block; vertical-align: middle;"><path d="M 30.4,55 A 28,28 0 1,1 69.6,55 L 85,55 A 5,5 0 0,1 90,60 L 90,90 A 5,5 0 0,1 85,95 L 15,95 A 5,5 0 0,1 10,90 L 10,60 A 5,5 0 0,1 15,55 Z" /><line x1="25" y1="68" x2="75" y2="68" stroke="#ffffff" stroke-width="4" stroke-linecap="round" /><line x1="25" y1="82" x2="75" y2="82" stroke="#ffffff" stroke-width="4" stroke-linecap="round" /></svg>`, desc: "Cabeçalho circular liso e corpo retangular com campos." }
         ],
         prices: {
             "3x4": { 100: 45.00, 300: 80.00, 500: 110.00, 1000: 170.00 },
@@ -108,7 +108,7 @@ const DOM = {
     sizesGrid: document.getElementById("sizesGrid"),
     finishesGrid: document.getElementById("finishesGrid"),
     quantitiesGrid: document.getElementById("quantitiesGrid"),
-    
+
     // Preview
     mockupCanvas: document.getElementById("mockupCanvas"),
     stickerElement: document.getElementById("stickerElement"),
@@ -125,23 +125,24 @@ const DOM = {
     sizeIndicatorH: document.getElementById("sizeIndicatorH"),
     sizeIndicatorV: document.getElementById("sizeIndicatorV"),
     materialBtns: document.querySelectorAll(".mockup-btn"),
-    
+
     // SVG de Fundo Dinâmico
+    stickerSvgBg: document.querySelector(".sticker-svg-bg"),
     stickerSvgPath: document.getElementById("stickerSvgPath"),
     stickerSvgDottedCircle: document.getElementById("stickerSvgDottedCircle"),
     stickerSvgDottedRect: document.getElementById("stickerSvgDottedRect"),
-    
+
     // Resumo
     summaryProduct: document.getElementById("summaryProduct"),
     summaryShape: document.getElementById("summaryShape"),
     summaryMaterial: document.getElementById("summaryMaterial"),
     summarySize: document.getElementById("summarySize"),
     summaryQty: document.getElementById("summaryQty"),
-    
+
     // Preços
     priceTotal: document.getElementById("priceTotal"),
     priceUnit: document.getElementById("priceUnit"),
-    
+
     // Novos Campos: Seus Dados e Arte
     userName: document.getElementById("userName"),
     userPhone: document.getElementById("userPhone"),
@@ -150,13 +151,13 @@ const DOM = {
     artFileContainer: document.getElementById("artFileContainer"),
     artLink: document.getElementById("artLink"),
     artLinkContainer: document.getElementById("artLinkContainer"),
-    
+
     // Form e inputs ocultos para FormSubmit
     adesivosForm: document.getElementById("adesivosForm"),
     hiddenCategory: document.getElementById("hiddenCategory"),
     hiddenMaterial: document.getElementById("hiddenMaterial"),
     hiddenPrice: document.getElementById("hiddenPrice"),
-    
+
     // Botão WhatsApp
     btnWhatsapp: document.getElementById("btnWhatsapp")
 };
@@ -222,7 +223,7 @@ function initApp() {
         if (val.length > 11) {
             val = val.substring(0, 11);
         }
-        
+
         let formatted = "";
         if (val.length > 0) {
             formatted += "(" + val.substring(0, 2);
@@ -260,7 +261,7 @@ function initApp() {
  */
 function changeCategory(category) {
     state.category = category;
-    
+
     // Atualiza classes ativas nas abas
     DOM.categoryTabs.forEach(tab => {
         if (tab.getAttribute("data-category") === category) {
@@ -295,23 +296,23 @@ function changeCategory(category) {
  */
 function buildCategoryOptions() {
     const config = CONFIG_DATA[state.category];
-    
+
     // 1. Montar Tamanhos
     DOM.sizesGrid.innerHTML = "";
     config.sizes.forEach(sizeVal => {
         const optionWrapper = document.createElement("div");
         optionWrapper.className = "chip-option";
-        
+
         const uniqueId = `size_${sizeVal}`;
         const checked = state.size === sizeVal ? "checked" : "";
-        
+
         optionWrapper.innerHTML = `
             <input type="radio" name="Tamanho" id="${uniqueId}" value="${sizeVal}" ${checked}>
             <label for="${uniqueId}" class="chip-option__label">${sizeVal}</label>
         `;
-        
+
         DOM.sizesGrid.appendChild(optionWrapper);
-        
+
         // Listener
         optionWrapper.querySelector("input").addEventListener("change", (e) => {
             state.size = e.target.value;
@@ -321,7 +322,7 @@ function buildCategoryOptions() {
 
     // 2. Montar Acabamentos/Formatos
     DOM.finishesGrid.innerHTML = "";
-    
+
     // Define a classe da grid se for Lacres (apenas 2 opções, fica melhor em 2 colunas)
     if (state.category === "lacre") {
         DOM.finishesGrid.className = "cards-grid cards-grid--two-columns";
@@ -332,10 +333,10 @@ function buildCategoryOptions() {
     config.finishes.forEach(finishVal => {
         const cardWrapper = document.createElement("div");
         cardWrapper.className = "card-option";
-        
+
         const uniqueId = `finish_${finishVal.id}`;
         const checked = state.finish === finishVal.id ? "checked" : "";
-        
+
         cardWrapper.innerHTML = `
             <input type="radio" name="Acabamento" id="${uniqueId}" value="${finishVal.id}" ${checked}>
             <label for="${uniqueId}" class="card-option__label">
@@ -344,9 +345,9 @@ function buildCategoryOptions() {
                 <span class="card-option__desc">${finishVal.desc}</span>
             </label>
         `;
-        
+
         DOM.finishesGrid.appendChild(cardWrapper);
-        
+
         // Listener
         cardWrapper.querySelector("input").addEventListener("change", (e) => {
             state.finish = e.target.value;
@@ -361,21 +362,21 @@ function buildCategoryOptions() {
 function buildQuantitiesGrid() {
     const quantities = [100, 300, 500, 1000];
     DOM.quantitiesGrid.innerHTML = "";
-    
+
     quantities.forEach(qVal => {
         const optionWrapper = document.createElement("div");
         optionWrapper.className = "chip-option";
-        
+
         const uniqueId = `qty_${qVal}`;
         const checked = state.qty === qVal ? "checked" : "";
-        
+
         optionWrapper.innerHTML = `
             <input type="radio" name="Quantidade" id="${uniqueId}" value="${qVal}" ${checked}>
             <label for="${uniqueId}" class="chip-option__label">${qVal} un</label>
         `;
-        
+
         DOM.quantitiesGrid.appendChild(optionWrapper);
-        
+
         // Listener
         optionWrapper.querySelector("input").addEventListener("change", (e) => {
             state.qty = parseInt(e.target.value, 10);
@@ -389,7 +390,7 @@ function buildQuantitiesGrid() {
  */
 function changeMaterial(material) {
     state.material = material;
-    
+
     DOM.materialBtns.forEach(btn => {
         if (btn.getAttribute("data-material") === material) {
             btn.classList.add("active");
@@ -410,28 +411,28 @@ function changeMaterial(material) {
  */
 function handleOrderSubmit(e) {
     e.preventDefault();
-    
+
     // Limpar erros prévios
     DOM.userName.classList.remove("input-error");
     DOM.userPhone.classList.remove("input-error");
     DOM.artLink.classList.remove("input-error");
-    
+
     const name = DOM.userName.value.trim();
     const phone = DOM.userPhone.value.trim();
     const artSourceRadio = document.querySelector('input[name="artSource"]:checked');
     const artSource = artSourceRadio ? artSourceRadio.value : "file";
     const file = DOM.artFile.files[0];
     const link = DOM.artLink.value.trim();
-    
+
     let isValid = true;
-    
+
     // Validar Nome
     if (!name) {
         DOM.userName.classList.add("input-error");
         DOM.userName.focus();
         isValid = false;
     }
-    
+
     // Validar Telefone
     if (!phone || phone.length < 14) {
         DOM.userPhone.classList.add("input-error");
@@ -440,7 +441,7 @@ function handleOrderSubmit(e) {
         }
         isValid = false;
     }
-    
+
     // Validar Link se selecionado
     if (artSource === "link" && !link) {
         DOM.artLink.classList.add("input-error");
@@ -449,20 +450,20 @@ function handleOrderSubmit(e) {
         }
         isValid = false;
     }
-    
+
     if (!isValid) {
         return;
     }
-    
+
     // Compilar dados de orçamento
     const config = CONFIG_DATA[state.category];
     const activeFinishObj = config.finishes.find(f => f.id === state.finish);
-    
+
     const basePrice = config.prices[state.size][state.qty];
     const multiplier = config.multiplier[state.finish] || 1.0;
     const totalPrice = basePrice * multiplier;
     const formattedPrice = formatCurrency(totalPrice);
-    
+
     // Configurar estado do botão (Enviando...)
     const originalBtnHTML = DOM.btnWhatsapp.innerHTML;
     DOM.btnWhatsapp.style.pointerEvents = "none";
@@ -471,12 +472,12 @@ function handleOrderSubmit(e) {
         <span class="spinner"></span>
         Enviando dados e arte...
     `;
-    
+
     // Atualiza os inputs ocultos adicionais do form antes de submeter
     if (DOM.hiddenCategory) DOM.hiddenCategory.value = config.name;
     if (DOM.hiddenMaterial) DOM.hiddenMaterial.value = formatMaterialName(state.material);
     if (DOM.hiddenPrice) DOM.hiddenPrice.value = formattedPrice;
-    
+
     // Texto do Envio da Arte
     let artText = "";
     if (artSource === "file") {
@@ -488,14 +489,14 @@ function handleOrderSubmit(e) {
     } else {
         artText = `Link da arte (Canva/Drive): ${link}`;
     }
-    
+
     // Função auxiliar para disparar o WhatsApp
     const openWhatsApp = () => {
         // Restaurar botão
         DOM.btnWhatsapp.style.pointerEvents = "auto";
         DOM.btnWhatsapp.style.opacity = "1";
         DOM.btnWhatsapp.innerHTML = originalBtnHTML;
-        
+
         // Mensagem formatada substituindo emojis por "--" e asteriscos removidos
         const msg = `Olá, OuseDesign! Gostaria de encomendar adesivos com os seguintes detalhes:
 
@@ -518,7 +519,7 @@ Podemos dar andamento no meu pedido?`;
         const wpUrl = `https://wa.me/${whatsappPhone}?text=${encodeURIComponent(msg)}`;
         window.open(wpUrl, "_blank");
     };
-    
+
     // Submeter formulário nativamente usando o target hidden iframe
     if (DOM.adesivosForm) {
         try {
@@ -527,7 +528,7 @@ Podemos dar andamento no meu pedido?`;
             console.error("Form submit error", e);
         }
     }
-    
+
     // Aguarda um pequeno delay para a transmissão e redireciona para o WhatsApp
     setTimeout(() => {
         openWhatsApp();
@@ -541,7 +542,7 @@ Podemos dar andamento no meu pedido?`;
 function render() {
     const config = CONFIG_DATA[state.category];
     const activeFinishObj = config.finishes.find(f => f.id === state.finish);
-    
+
     // 1. Atualizar textos de resumo
     DOM.summaryProduct.textContent = config.name;
     DOM.summaryShape.textContent = activeFinishObj ? activeFinishObj.name : "-";
@@ -613,18 +614,18 @@ function updateStickerPreview(config, finishObj) {
     const parts = state.size.split("x");
     let wVal = parseFloat(parts[0]);
     let hVal = parseFloat(parts[1]);
-    
+
     // Se for formato horizontal "b", invertemos largura e altura
     if (state.size.includes("b")) {
         const temp = wVal;
         wVal = hVal;
         hVal = temp;
     }
-    
+
     // Ajustar escala visual para caber proporcionalmente no canvas
     const maxVal = Math.max(wVal, hVal);
     let scalePercent = 60; // escala inicial
-    
+
     if (state.category === "vinil") {
         scalePercent = 35 + ((maxVal - 3) / 7) * 35;
     } else if (state.category === "lacre") {
@@ -632,26 +633,26 @@ function updateStickerPreview(config, finishObj) {
     } else {
         scalePercent = 55 + ((maxVal - 4) / 8) * 30;
     }
-    
+
     let computedWidth = scalePercent;
     let computedHeight = scalePercent * (hVal / wVal);
-    
+
     // Limitar a altura máxima a 85% do canvas para evitar corte vertical
     if (computedHeight > 85) {
         computedHeight = 85;
         computedWidth = 85 * (wVal / hVal);
     }
-    
+
     DOM.stickerElement.style.width = `${computedWidth}%`;
     DOM.stickerElement.style.height = `${computedHeight}%`;
     DOM.stickerElement.style.aspectRatio = `${wVal} / ${hVal}`;
-    
+
     // Atualizar as classes de formato do elemento
     DOM.stickerElement.className = "sticker-element"; // Reset
     DOM.stickerElement.classList.add(`size-${state.size.replace("x", "-").replace(/\s+/g, "-")}`);
-    
+
     let pathD = "";
-    
+
     // Resetar visibilidade das linhas pontilhadas e BG Sabor/Validade
     if (DOM.stickerSvgDottedCircle) DOM.stickerSvgDottedCircle.style.display = "none";
     if (DOM.stickerSvgDottedRect) DOM.stickerSvgDottedRect.style.display = "none";
@@ -727,96 +728,52 @@ function updateStickerPreview(config, finishObj) {
         }
     } else if (state.category === "saborValidade") {
         const k = wVal / hVal;
-        const isHorizontal = state.size.includes("b");
 
-        if (state.finish === "modelo1" || state.finish === "modelo2") {
+        if (state.finish === "modelo1") {
+            DOM.stickerElement.classList.add("shape-sabor-validade-dome");
+            // Cúpula / Dome conector: Capela semicircular no topo e corpo retangular
+            pathD = "M 5 45 A 45 45 0 0 1 95 45 L 95 95 A 4 4 0 0 1 91 99 L 9 99 A 4 4 0 0 1 5 95 Z";
+
+            // Oculta os caminhos extras de cabeçalho do modelo 2
+            if (DOM.saborValidadeWhiteBg) DOM.saborValidadeWhiteBg.style.display = "none";
+            if (DOM.saborValidadeDotted) DOM.saborValidadeDotted.style.display = "none";
+
+        } else {
             DOM.stickerElement.classList.add("shape-sabor-validade-combined");
-            if (isHorizontal) {
-                const ry = 35;
-                const rx = 35 / k;
-                const x_rect_left = 58;
-                const x_rect_right = 97;
-                const dx = x_rect_left - 35;
-                let y_offset = 0;
-                if (Math.abs(dx) < rx) {
-                    y_offset = ry * Math.sqrt(1 - (dx / rx) ** 2);
-                }
-                const y_bottom = 50 + y_offset;
-                const y_top = 50 - y_offset;
-                
-                pathD = `M ${x_rect_left} ${y_top.toFixed(2)} ` +
-                        `A ${rx.toFixed(2)} ${ry} 0 1 0 ${x_rect_left} ${y_bottom.toFixed(2)} ` +
-                        `L ${x_rect_left} 90 ` +
-                        `A 4 5 0 0 0 62 95 ` +
-                        `L 93 95 ` +
-                        `A 4 5 0 0 0 ${x_rect_right} 90 ` +
-                        `L ${x_rect_right} 10 ` +
-                        `A 4 5 0 0 0 93 5 ` +
-                        `L 62 5 ` +
-                        `A 4 5 0 0 0 ${x_rect_left} 10 ` +
-                        `Z`;
-            } else {
-                const rx = 35;
-                const ry = 35 * k;
-                const y_rect_top = 58;
-                const y_rect_bottom = 97;
-                const dy = y_rect_top - 35;
-                let x_offset = 0;
-                if (Math.abs(dy) < ry) {
-                    x_offset = rx * Math.sqrt(1 - (dy / ry) ** 2);
-                }
-                const x_right = 50 + x_offset;
-                const x_left = 50 - x_offset;
-                
-                pathD = `M ${x_left.toFixed(2)} ${y_rect_top} ` +
-                        `A ${rx} ${ry.toFixed(2)} 0 1 1 ${x_right.toFixed(2)} ${y_rect_top} ` +
-                        `L 90 ${y_rect_top} ` +
-                        `A 5 4 0 0 1 95 62 ` +
-                        `L 95 93 ` +
-                        `A 5 4 0 0 1 90 ${y_rect_bottom} ` +
-                        `L 10 ${y_rect_bottom} ` +
-                        `A 5 4 0 0 1 5 93 ` +
-                        `L 5 62 ` +
-                        `A 5 4 0 0 1 10 ${y_rect_top} ` +
-                        `Z`;
+            // Modelo 2: mantém o cabeçalho circular liso unido ao corpo retangular inferior
+            const rx = 35;
+            const ry = 35 * k;
+            const y_rect_top = 58;
+            const y_rect_bottom = 97;
+            const dy = y_rect_top - 35;
+            let x_offset = 0;
+            if (Math.abs(dy) < ry) {
+                x_offset = rx * Math.sqrt(1 - (dy / ry) ** 2);
             }
+            const x_right = 50 + x_offset;
+            const x_left = 50 - x_offset;
+
+            pathD = `M ${x_left.toFixed(2)} ${y_rect_top} ` +
+                `A ${rx} ${ry.toFixed(2)} 0 1 1 ${x_right.toFixed(2)} ${y_rect_top} ` +
+                `L 90 ${y_rect_top} ` +
+                `A 5 4 0 0 1 95 62 ` +
+                `L 95 93 ` +
+                `A 5 4 0 0 1 90 ${y_rect_bottom} ` +
+                `L 10 ${y_rect_bottom} ` +
+                `A 5 4 0 0 1 5 93 ` +
+                `L 5 62 ` +
+                `A 5 4 0 0 1 10 ${y_rect_top} ` +
+                `Z`;
 
             if (DOM.saborValidadeWhiteBg) {
                 DOM.saborValidadeWhiteBg.style.display = "block";
-                if (state.finish === "modelo1") {
-                    if (isHorizontal) {
-                        DOM.saborValidadeWhiteBg.setAttribute("d", generateScallopPathEllipse(35, 50, 27 / k, 27, 2 / k, 2, 16));
-                    } else {
-                        DOM.saborValidadeWhiteBg.setAttribute("d", generateScallopPathEllipse(50, 35, 27, 27 * k, 2, 2 * k, 16));
-                    }
-                } else {
-                    if (isHorizontal) {
-                        DOM.saborValidadeWhiteBg.setAttribute("d", `M 35 50 m -${(27/k).toFixed(2)}, 0 a ${(27/k).toFixed(2)},27 0 1,0 ${(54/k).toFixed(2)},0 a ${(27/k).toFixed(2)},27 0 1,0 -${(54/k).toFixed(2)},0`);
-                    } else {
-                        DOM.saborValidadeWhiteBg.setAttribute("d", `M 50 35 m -27, 0 a 27,${(27*k).toFixed(2)} 0 1,0 54,0 a 27,${(27*k).toFixed(2)} 0 1,0 -54,0`);
-                    }
-                }
+                DOM.saborValidadeWhiteBg.setAttribute("d", `M 50 35 m -27, 0 a 27,${(27 * k).toFixed(2)} 0 1,0 54,0 a 27,${(27 * k).toFixed(2)} 0 1,0 -54,0`);
             }
 
             if (DOM.saborValidadeDotted) {
                 DOM.saborValidadeDotted.style.display = "block";
-                if (isHorizontal) {
-                    DOM.saborValidadeDotted.setAttribute("d", `M 35 50 m -${(22/k).toFixed(2)}, 0 a ${(22/k).toFixed(2)},22 0 1,0 ${(44/k).toFixed(2)},0 a ${(22/k).toFixed(2)},22 0 1,0 -${(44/k).toFixed(2)},0`);
-                } else {
-                    DOM.saborValidadeDotted.setAttribute("d", `M 50 35 m -22, 0 a 22,${(22*k).toFixed(2)} 0 1,0 44,0 a 22,${(22*k).toFixed(2)} 0 1,0 -44,0`);
-                }
+                DOM.saborValidadeDotted.setAttribute("d", `M 50 35 m -22, 0 a 22,${(22 * k).toFixed(2)} 0 1,0 44,0 a 22,${(22 * k).toFixed(2)} 0 1,0 -44,0`);
             }
-
-        } else if (state.finish === "modelo3") {
-            DOM.stickerElement.classList.add("shape-sabor-validade-scallop-rect");
-            if (isHorizontal) {
-                pathD = generateScallopPathEllipse(50, 50, 45, 45 / k, 3.5, 3.5 / k, 24);
-            } else {
-                pathD = generateScallopPathEllipse(50, 50, 45 * k, 45, 3.5 * k, 3.5, 24);
-            }
-        } else {
-            DOM.stickerElement.classList.add("shape-rect");
-            pathD = "M 5 5 L 95 5 A 4 4 0 0 1 99 9 L 99 91 A 4 4 0 0 1 95 95 L 5 95 A 4 4 0 0 1 1 91 L 1 9 A 4 4 0 0 1 5 5 Z";
         }
     } else if (state.category === "marmitas") {
         DOM.stickerElement.classList.add("shape-rect");
@@ -853,11 +810,12 @@ function updateStickerPreview(config, finishObj) {
         state.finish === "formato2" ||
         (state.finish === "formato1" && (state.size === "3x6" || state.size === "4x9" || state.size === "4x10" || state.size === "4x12" || state.size === "4x14" || state.size === "4x15"))
     ));
-    
+
     // Primeiro, restaurar displays padrão caso estivéssemos no modo de duplo círculo, sabor/validade ou marmitas
     if (DOM.stickerLacreDouble) DOM.stickerLacreDouble.style.display = "none";
     if (DOM.stickerSaborValidade) DOM.stickerSaborValidade.style.display = "none";
     if (DOM.stickerMarmitas) DOM.stickerMarmitas.style.display = "none";
+    if (DOM.stickerSvgBg) DOM.stickerSvgBg.style.display = "block";
     DOM.stickerLogoText.style.display = "block";
     DOM.stickerTypeText.style.display = "block";
     DOM.stickerDetailText.style.display = "block";
