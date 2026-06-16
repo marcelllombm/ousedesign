@@ -114,18 +114,26 @@
                                 <!-- Elemento do Adesivo -->
                                 <div class="sticker-element shape-circle" id="stickerElement">
                                     <!-- SVG de Fundo Dinâmico para Formas Recortadas -->
-                                    <svg class="sticker-svg-bg" viewBox="0 0 100 100" preserveAspectRatio="none">
+                                    <svg class="sticker-svg-bg" viewBox="0 0 100 100" preserveAspectRatio="none" style="overflow: visible;">
+                                        <!-- Cordão decorativo do lacre 3x6 -->
+                                        <path id="lacreCord" d="M 80 15 C 95 -10, 110 -5, 105 12 C 100 25, 115 30, 125 20 C 135 10, 140 15, 145 25" fill="none" stroke="#48168f" stroke-width="2.5" stroke-linecap="round" vector-effect="non-scaling-stroke" style="display: none;" />
                                         <path id="stickerSvgPath" d="" />
                                         <circle id="stickerSvgDottedCircle" cx="50" cy="50" r="36" stroke="white" stroke-dasharray="2,2" fill="none" stroke-width="1.5" display="none" />
                                         <rect id="stickerSvgDottedRect" x="10" y="10" width="80" height="80" rx="8" stroke="white" stroke-dasharray="2,2" fill="none" stroke-width="1.5" display="none" />
                                     </svg>
 
-                                    <div class="sticker-content">
-                                        <div class="sticker-content__badge" id="stickerBadge">Premium</div>
-                                        <div class="sticker-content__logo" id="stickerLogoText">Sua <span>Marca</span></div>
-                                        <div class="sticker-content__tagline" id="stickerTypeText">QUALIDADE MÁXIMA</div>
-                                        <div class="sticker-content__tagline" id="stickerDetailText">Vinil Autocolante</div>
-                                    </div>
+                                     <div class="sticker-content">
+                                         <div class="sticker-content__badge" id="stickerBadge">Premium</div>
+                                         <div class="sticker-content__logo" id="stickerLogoText">Sua <span>Marca</span></div>
+                                         <div class="sticker-content__tagline" id="stickerTypeText">QUALIDADE MÁXIMA</div>
+                                         <div class="sticker-content__tagline" id="stickerDetailText">Vinil Autocolante</div>
+                                         
+                                         <!-- Visualização Especial para Lacre Duplo Círculo (Formato 1, 3x6) -->
+                                         <div class="sticker-content__lacre-double" id="stickerLacreDouble" style="display: none;">
+                                             <div class="sticker-content__lacre-top">SUA ARTE<br>AQUI</div>
+                                             <div class="sticker-content__lacre-bottom">SUA ARTE<br>AQUI</div>
+                                         </div>
+                                     </div>
 
                                     <!-- Canto Dobrado (Efeito Peel-off) -->
                                     <div class="peeled-corner" id="peeledCorner"></div>
