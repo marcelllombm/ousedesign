@@ -22,7 +22,6 @@
     left: 0;
     z-index: var(--z-header);
     box-shadow: var(--shadow-sm);
-    overflow: hidden;
 }
 
 /* Botão hambúrguer */
