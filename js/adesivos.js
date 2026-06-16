@@ -573,6 +573,7 @@ function updateStickerPreview(config, finishObj) {
     
     // Atualizar as classes de formato do elemento
     DOM.stickerElement.className = "sticker-element"; // Reset
+    DOM.stickerElement.classList.add(`size-${state.size.replace("x", "-")}`);
     
     let pathD = "";
     
@@ -613,8 +614,18 @@ function updateStickerPreview(config, finishObj) {
                 pathD = "M 36 46 A 45 20 0 1 1 64 46 C 61 48, 61 52, 64 54 A 45 20 0 1 1 36 54 C 39 52, 39 48, 36 46 Z";
             } else if (state.size === "4x10") {
                 DOM.stickerElement.classList.add("shape-double-circle-asymmetric-lacre");
-                pathD = "M 30 45 C 30 32, 5 32, 5 20 A 45 18 0 0 1 95 20 C 95 32, 70 32, 70 45 L 70 78 C 70 84, 72.5 84, 72.5 90 A 22.5 9 0 0 1 27.5 90 C 27.5 84, 30 84, 30 78 Z";
-                if (DOM.lacreX) DOM.lacreX.style.display = "block";
+                pathD = "M 35.2 37 A 45 18 0 1 1 64.8 37 C 63 39, 60 41, 60 44 L 60 76 C 60 79, 63 81, 66.8 82 A 22.5 9 0 1 1 33.2 82 C 37 81, 40 79, 40 76 L 40 44 C 40 41, 37 39, 35.2 37 Z";
+                if (DOM.lacreX) {
+                    DOM.lacreX.style.display = "block";
+                    DOM.lacreX.setAttribute("d", "M 43.5 82.5 C 45 84.5, 48 86, 50 86 C 52 86, 55 84.5, 56.5 82.5 C 58 84.5, 55 87, 53 88 C 55 89, 58 91.5, 56.5 93.5 C 55 91.5, 52 90, 50 90 C 48 90, 45 91.5, 43.5 93.5 C 42 91.5, 45 89, 47 88 C 45 87, 42 84.5, 43.5 82.5 Z");
+                }
+            } else if (state.size === "4x12") {
+                DOM.stickerElement.classList.add("shape-double-circle-asymmetric-lacre");
+                pathD = "M 33.85 31 A 45 15 0 1 1 66.15 31 C 64 33, 60 35, 60 38 L 60 80 C 60 82.5, 63 84.5, 66.8 85.5 A 22.5 7.5 0 1 1 33.2 85.5 C 37 84.5, 40 82.5, 40 80 L 40 38 C 40 35, 36 33, 33.85 31 Z";
+                if (DOM.lacreX) {
+                    DOM.lacreX.style.display = "block";
+                    DOM.lacreX.setAttribute("d", "M 43.5 85.92 C 45 87.58, 48 89.67, 50 89.67 C 52 89.67, 55 87.58, 56.5 85.92 C 58 87.58, 55 89.67, 53 90.5 C 55 91.33, 58 93.42, 56.5 95.08 C 55 93.42, 52 92.17, 50 92.17 C 48 92.17, 45 93.42, 43.5 95.08 C 42 93.42, 45 88.83, 47 90.5 C 45 89.67, 42 87.58, 43.5 85.92 Z");
+                }
             } else {
                 DOM.stickerElement.classList.add("shape-rect-lacre");
                 pathD = "M 8 5 L 92 5 A 8 8 0 0 1 100 13 L 100 87 A 8 8 0 0 1 92 95 L 8 95 A 8 8 0 0 1 0 87 L 0 13 A 8 8 0 0 1 8 5 Z";
@@ -628,7 +639,7 @@ function updateStickerPreview(config, finishObj) {
     // Setar o path gerado no SVG
     if (DOM.stickerSvgPath) {
         DOM.stickerSvgPath.setAttribute("d", pathD);
-        const isDoubleCircleLacre = (state.category === "lacre" && state.finish === "formato1" && (state.size === "3x6" || state.size === "4x9" || state.size === "4x10"));
+        const isDoubleCircleLacre = (state.category === "lacre" && state.finish === "formato1" && (state.size === "3x6" || state.size === "4x9" || state.size === "4x10" || state.size === "4x12"));
         if (isDoubleCircleLacre) {
             DOM.stickerSvgPath.setAttribute("fill", "#f25a24"); // Laranja vibrante do lacre de segurança
         } else if (state.category === "vinil") {
@@ -646,7 +657,7 @@ function updateStickerPreview(config, finishObj) {
     DOM.sizeIndicatorV.textContent = `${hVal} cm`;
 
     // Modificar o design simulado interno
-    const isDoubleCircleLacre = (state.category === "lacre" && state.finish === "formato1" && (state.size === "3x6" || state.size === "4x9" || state.size === "4x10"));
+    const isDoubleCircleLacre = (state.category === "lacre" && state.finish === "formato1" && (state.size === "3x6" || state.size === "4x9" || state.size === "4x10" || state.size === "4x12"));
     
     // Primeiro, restaurar displays padrão caso estivéssemos no modo de duplo círculo
     if (DOM.stickerLacreDouble) DOM.stickerLacreDouble.style.display = "none";

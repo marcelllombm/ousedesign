@@ -306,6 +306,9 @@
     top: 20%;
     transform: translate(-50%, -50%); /* Sem rotação */
 }
+.sticker-element.shape-double-circle-asymmetric-lacre.size-4-12 .sticker-content__lacre-top {
+    top: 17%;
+}
 .sticker-element.shape-double-circle-asymmetric-lacre .sticker-content__lacre-bottom {
     display: none !important;
 }
