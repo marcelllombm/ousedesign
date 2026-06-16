@@ -837,13 +837,13 @@ function updateStickerPreview(config, finishObj) {
             (state.finish === "formato1" && (state.size === "3x6" || state.size === "4x9" || state.size === "4x10" || state.size === "4x12" || state.size === "4x14" || state.size === "4x15"))
         )));
         if (isOrangeBg) {
-            DOM.stickerSvgPath.setAttribute("fill", "#f25a24"); // Laranja vibrante do lacre de segurança
+            DOM.stickerSvgPath.style.fill = "#f25a24"; // Laranja vibrante do lacre de segurança
         } else if (state.category === "vinil") {
-            DOM.stickerSvgPath.setAttribute("fill", "#e88d67"); // Laranja pêssego padrão da Ouse
+            DOM.stickerSvgPath.style.fill = "#e88d67"; // Laranja pêssego padrão da Ouse
         } else if (state.category === "marmitas") {
-            DOM.stickerSvgPath.setAttribute("fill", "#fefcd2"); // Amarelo claro/creme das marmitas
+            DOM.stickerSvgPath.style.fill = "#fefcd2"; // Amarelo claro/creme das marmitas
         } else {
-            DOM.stickerSvgPath.setAttribute("fill", "#ffffff"); // Lacres brancos por padrão
+            DOM.stickerSvgPath.style.fill = "#ffffff"; // Lacres brancos por padrão
         }
     }
 
