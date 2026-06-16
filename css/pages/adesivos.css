@@ -1427,6 +1427,222 @@
     }
 }
 
+/* =====================================================
+   14. SUPORTE A CATEGORIA MARMITAS
+   ===================================================== */
+
+/* Contêiner principal */
+.sticker-content__marmitas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 7% 0 5% 0; /* Padding vertical proporcional */
+    box-sizing: border-box;
+    pointer-events: none;
+    font-family: "Inter", "Segoe UI", sans-serif;
+}
+
+/* Linha de cima: Logo e Instruções */
+.marmitas-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 90%;
+    margin: 0 auto;
+}
+
+/* Lado esquerdo: Logo */
+.marmitas-logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 32%;
+}
+
+.marmitas-logo-graphic {
+    position: relative;
+    width: 48px;
+    height: 48px;
+    background: #7341c8; /* Roxo */
+    border-radius: 50% 50% 15% 50%; /* formato orgânico */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.12);
+    border: 1.5px solid #ffffff;
+    overflow: hidden;
+}
+
+.marmitas-logo-graphic::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, transparent 55%, #f25a24 55%); /* Detalhe laranja */
+    pointer-events: none;
+}
+
+.marmitas-logo-text {
+    position: relative;
+    font-family: "Impact", "Arial Black", sans-serif;
+    font-size: 0.65rem;
+    font-style: italic;
+    font-weight: 900;
+    line-height: 0.9;
+    color: #ffffff !important;
+    text-transform: uppercase;
+    text-align: center;
+    -webkit-text-stroke: 1.2px #000000;
+    text-stroke: 1.2px #000000;
+    paint-order: stroke fill;
+    z-index: 2;
+    letter-spacing: 0.01em;
+}
+
+/* Lado direito: Instruções */
+.marmitas-instructions {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    width: 65%;
+}
+
+.marmitas-instruction-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 5px;
+    text-align: left;
+}
+
+.marmitas-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: #333333;
+    color: #ffffff;
+    font-size: 0.55rem;
+    flex-shrink: 0;
+    line-height: 1;
+}
+
+.marmitas-instruction-item p {
+    font-size: 0.44rem;
+    line-height: 1.1;
+    margin: 0;
+    color: #2e2e2e;
+    font-weight: 500;
+}
+
+.marmitas-instruction-item strong {
+    font-weight: 700;
+}
+
+/* Linha do meio: Datas */
+.marmitas-dates {
+    display: flex;
+    justify-content: space-around;
+    width: 90%;
+    margin: 1px auto;
+    font-size: 0.52rem;
+    font-weight: 700;
+    font-style: italic;
+    color: #333333;
+}
+
+/* Caixa branca central de escrita */
+.marmitas-writing-box {
+    background-color: #ffffff;
+    border: 1px solid #777777;
+    border-radius: 4px;
+    height: 38%; /* Ocupa cerca de 38% da altura disponível */
+    width: 90%;
+    margin: 1px auto;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* Rodapé */
+.marmitas-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 90%;
+    margin: 1px auto 0 auto;
+    font-size: 0.46rem;
+    color: #333333;
+    font-weight: 700;
+}
+
+.marmitas-contacts {
+    display: flex;
+    gap: 8px;
+}
+
+.marmitas-tagline {
+    font-style: italic;
+    color: #555555;
+}
+
+/* Ajustes de escala específicos baseados no tamanho do adesivo (Desktop) */
+.size-7-5 .marmitas-logo-graphic { width: 36px; height: 36px; }
+.size-7-5 .marmitas-logo-text { font-size: 0.5rem; -webkit-text-stroke: 0.8px #000000; }
+.size-7-5 .marmitas-instruction-item p { font-size: 0.38rem; gap: 3px; }
+.size-7-5 .marmitas-icon { width: 10px; height: 10px; font-size: 0.45rem; }
+.size-7-5 .marmitas-dates { font-size: 0.42rem; }
+.size-7-5 .marmitas-footer { font-size: 0.38rem; }
+
+.size-8-6 .marmitas-logo-graphic { width: 40px; height: 40px; }
+.size-8-6 .marmitas-logo-text { font-size: 0.55rem; -webkit-text-stroke: 1px #000000; }
+.size-8-6 .marmitas-instruction-item p { font-size: 0.4rem; }
+.size-8-6 .marmitas-icon { width: 11px; height: 11px; font-size: 0.48rem; }
+.size-8-6 .marmitas-dates { font-size: 0.46rem; }
+.size-8-6 .marmitas-footer { font-size: 0.42rem; }
+
+/* Responsividade Mobile (Smartphone) */
+@media (max-width: 480px) {
+    .marmitas-logo-graphic {
+        width: 32px !important;
+        height: 32px !important;
+    }
+    .marmitas-logo-text {
+        font-size: 0.48rem !important;
+        -webkit-text-stroke: 0.8px #000000 !important;
+    }
+    .marmitas-instructions {
+        gap: 1.5px !important;
+    }
+    .marmitas-instruction-item {
+        gap: 3px !important;
+    }
+    .marmitas-icon {
+        width: 9px !important;
+        height: 9px !important;
+        font-size: 0.4rem !important;
+    }
+    .marmitas-instruction-item p {
+        font-size: 0.35rem !important;
+        line-height: 1.05 !important;
+    }
+    .marmitas-dates {
+        font-size: 0.42rem !important;
+    }
+    .marmitas-footer {
+        font-size: 0.38rem !important;
+    }
+    .marmitas-writing-box {
+        border-radius: 3px !important;
+    }
+}
+
 
 
 

@@ -73,6 +73,23 @@ const CONFIG_DATA = {
             modelo3: 1.0,
             modelo4: 1.0
         }
+    },
+    marmitas: {
+        name: "Adesivos para Marmitas",
+        sizes: ["12x8", "10x6", "10x7", "7x5", "8x6"],
+        finishes: [
+            { id: "padrao", name: "Retangular", icon: "🍱", desc: "Corte retangular com cantos arredondados ideal para tampas." }
+        ],
+        prices: {
+            "12x8": { 100: 130.00, 300: 270.00, 500: 385.00, 1000: 640.00 },
+            "10x6": { 100: 95.00, 300: 195.00, 500: 275.00, 1000: 450.00 },
+            "10x7": { 100: 105.00, 300: 215.00, 500: 305.00, 1000: 500.00 },
+            "7x5": { 100: 65.00, 300: 130.00, 500: 180.00, 1000: 290.00 },
+            "8x6": { 100: 80.00, 300: 160.00, 500: 225.00, 1000: 365.00 }
+        },
+        multiplier: {
+            padrao: 1.0
+        }
     }
 };
 
@@ -107,6 +124,7 @@ const DOM = {
     stickerBadge: document.getElementById("stickerBadge"),
     stickerLacreDouble: document.getElementById("stickerLacreDouble"),
     stickerSaborValidade: document.getElementById("stickerSaborValidade"),
+    stickerMarmitas: document.getElementById("stickerMarmitas"),
     lacreX: document.getElementById("lacreX"),
     saborValidadeWhiteBg: document.getElementById("saborValidadeWhiteBg"),
     saborValidadeDotted: document.getElementById("saborValidadeDotted"),
@@ -268,6 +286,9 @@ function changeCategory(category) {
     } else if (category === "saborValidade") {
         state.size = "4x5 a";
         state.finish = "modelo1";
+    } else if (category === "marmitas") {
+        state.size = "12x8";
+        state.finish = "padrao";
     }
 
     // Reconstrói as opções de tamanho e acabamento
@@ -803,6 +824,9 @@ function updateStickerPreview(config, finishObj) {
             DOM.stickerElement.classList.add("shape-rect");
             pathD = "M 5 5 L 95 5 A 4 4 0 0 1 99 9 L 99 91 A 4 4 0 0 1 95 95 L 5 95 A 4 4 0 0 1 1 91 L 1 9 A 4 4 0 0 1 5 5 Z";
         }
+    } else if (state.category === "marmitas") {
+        DOM.stickerElement.classList.add("shape-rect");
+        pathD = "M 5 5 L 95 5 A 4 4 0 0 1 99 9 L 99 91 A 4 4 0 0 1 95 95 L 5 95 A 4 4 0 0 1 1 91 L 1 9 A 4 4 0 0 1 5 5 Z";
     }
 
     // Setar o path gerado no SVG
@@ -816,6 +840,8 @@ function updateStickerPreview(config, finishObj) {
             DOM.stickerSvgPath.setAttribute("fill", "#f25a24"); // Laranja vibrante do lacre de segurança
         } else if (state.category === "vinil") {
             DOM.stickerSvgPath.setAttribute("fill", "#e88d67"); // Laranja pêssego padrão da Ouse
+        } else if (state.category === "marmitas") {
+            DOM.stickerSvgPath.setAttribute("fill", "#fefcd2"); // Amarelo claro/creme das marmitas
         } else {
             DOM.stickerSvgPath.setAttribute("fill", "#ffffff"); // Lacres brancos por padrão
         }
@@ -834,9 +860,10 @@ function updateStickerPreview(config, finishObj) {
         (state.finish === "formato1" && (state.size === "3x6" || state.size === "4x9" || state.size === "4x10" || state.size === "4x12" || state.size === "4x14" || state.size === "4x15"))
     ));
     
-    // Primeiro, restaurar displays padrão caso estivéssemos no modo de duplo círculo ou sabor/validade
+    // Primeiro, restaurar displays padrão caso estivéssemos no modo de duplo círculo, sabor/validade ou marmitas
     if (DOM.stickerLacreDouble) DOM.stickerLacreDouble.style.display = "none";
     if (DOM.stickerSaborValidade) DOM.stickerSaborValidade.style.display = "none";
+    if (DOM.stickerMarmitas) DOM.stickerMarmitas.style.display = "none";
     DOM.stickerLogoText.style.display = "block";
     DOM.stickerTypeText.style.display = "block";
     DOM.stickerDetailText.style.display = "block";
@@ -850,6 +877,12 @@ function updateStickerPreview(config, finishObj) {
         if (DOM.stickerBadge) DOM.stickerBadge.style.display = "none";
     } else if (state.category === "saborValidade") {
         if (DOM.stickerSaborValidade) DOM.stickerSaborValidade.style.display = "block";
+        DOM.stickerLogoText.style.display = "none";
+        DOM.stickerTypeText.style.display = "none";
+        DOM.stickerDetailText.style.display = "none";
+        if (DOM.stickerBadge) DOM.stickerBadge.style.display = "none";
+    } else if (state.category === "marmitas") {
+        if (DOM.stickerMarmitas) DOM.stickerMarmitas.style.display = "block";
         DOM.stickerLogoText.style.display = "none";
         DOM.stickerTypeText.style.display = "none";
         DOM.stickerDetailText.style.display = "none";
