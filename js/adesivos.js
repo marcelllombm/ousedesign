@@ -157,6 +157,7 @@ const DOM = {
     hiddenCategory: document.getElementById("hiddenCategory"),
     hiddenMaterial: document.getElementById("hiddenMaterial"),
     hiddenPrice: document.getElementById("hiddenPrice"),
+    hiddenSubject: document.getElementById("hiddenSubject"),
 
     // Botão WhatsApp
     btnWhatsapp: document.getElementById("btnWhatsapp")
@@ -477,6 +478,7 @@ function handleOrderSubmit(e) {
     if (DOM.hiddenCategory) DOM.hiddenCategory.value = config.name;
     if (DOM.hiddenMaterial) DOM.hiddenMaterial.value = formatMaterialName(state.material);
     if (DOM.hiddenPrice) DOM.hiddenPrice.value = formattedPrice;
+    if (DOM.hiddenSubject) DOM.hiddenSubject.value = `Pedido WhatsApp - ${name} (${phone})`;
 
     // Texto do Envio da Arte
     let artText = "";
@@ -520,8 +522,39 @@ Podemos dar andamento no meu pedido?`;
         window.open(wpUrl, "_blank");
     };
 
-    // Dispara o redirecionamento ao WhatsApp de forma imediata
-    openWhatsApp();
+    // Construir FormData com todos os valores formatados
+    const formData = new FormData(DOM.adesivosForm);
+    formData.set("Categoria", config.name);
+    formData.set("Acabamento", activeFinishObj ? activeFinishObj.name : state.finish);
+    formData.set("Material", formatMaterialName(state.material));
+    formData.set("Tamanho", `${state.size} cm`);
+    formData.set("Quantidade", `${state.qty} unidades`);
+    formData.set("Preco_Estimado", formattedPrice);
+    formData.set("_subject", `Pedido WhatsApp - ${name} (${phone})`);
+    formData.set("_captcha", "false");
+
+    // Adicionar um controle de aborto/timeout de 6 segundos para a requisição
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => {
+        controller.abort();
+    }, 6000);
+
+    // Enviar dados por e-mail via FormSubmit em segundo plano
+    fetch("https://formsubmit.co/ajax/0eef4449411a3295fdf05739b1778e64", {
+        method: "POST",
+        body: formData,
+        signal: controller.signal
+    })
+    .then(response => response.json())
+    .then(data => {
+        clearTimeout(timeoutId);
+        openWhatsApp();
+    })
+    .catch(error => {
+        clearTimeout(timeoutId);
+        console.warn("Erro ao enviar e-mail ou timeout atingido. Redirecionando para o WhatsApp.", error);
+        openWhatsApp();
+    });
 }
 
 // ============================================
