@@ -223,6 +223,14 @@ if (contactForm) {
         submitBtn.disabled = true;
         submitBtn.textContent = "Enviando...";
 
+        // Atualizar o assunto do e-mail dinamicamente antes de gerar o FormData
+        const nameVal = document.getElementById("nome")?.value.trim() || "";
+        const phoneVal = document.getElementById("telefone")?.value.trim() || "";
+        const emailSubject = document.getElementById("emailSubject");
+        if (emailSubject) {
+            emailSubject.value = `Pedido Site - ${nameVal} (${phoneVal})`;
+        }
+
         const formData = new FormData(contactForm);
         
         // Transforma FormData em um objeto para enviar como JSON
