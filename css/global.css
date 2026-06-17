@@ -165,7 +165,7 @@ a {
 /* Laptop: 1024px+ */
 @media (min-width: 1024px) {
     :root {
-        --card-scale: calc(3 - (var(--scroll-progress) * 2));
+        --card-scale: calc(2.2 - (var(--scroll-progress) * 1.3));
     }
 }
 

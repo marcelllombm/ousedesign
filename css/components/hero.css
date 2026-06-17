@@ -514,21 +514,21 @@
 
     .hero-cards-wrapper {
         left: calc(25% + (25% * var(--scroll-progress)));
-        top: 50%;
+        top: 55%;
     }
 
     .service-card {
-        width: 160px;
-        height: 220px;
-        font-size: 1.1rem;
-        padding: 20px;
+        width: 145px;
+        height: 200px;
+        font-size: 1rem;
+        padding: 15px;
         border-bottom: 4px solid var(--color-orange);
         border-radius: var(--radius-lg);
     }
 
     .service-card-hint {
-        font-size: 0.75rem;
-        margin-top: 10px;
+        font-size: 0.7rem;
+        margin-top: 8px;
     }
 }
 
