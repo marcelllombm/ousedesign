@@ -146,9 +146,6 @@ const DOM = {
     // Novos Campos: Seus Dados e Arte
     userName: document.getElementById("userName"),
     userPhone: document.getElementById("userPhone"),
-    artFile: document.getElementById("artFile"),
-    artFileNameDisplay: document.getElementById("artFileNameDisplay"),
-    artFileContainer: document.getElementById("artFileContainer"),
     artLink: document.getElementById("artLink"),
     artLinkContainer: document.getElementById("artLinkContainer"),
 
@@ -190,33 +187,7 @@ function initApp() {
         });
     });
 
-    // 3. Configurar Toggle para Envio da Arte
-    const artSourceRadios = document.querySelectorAll('input[name="artSource"]');
-    artSourceRadios.forEach(radio => {
-        radio.addEventListener("change", (e) => {
-            if (e.target.value === "file") {
-                DOM.artFileContainer.style.display = "block";
-                DOM.artLinkContainer.style.display = "none";
-            } else {
-                DOM.artFileContainer.style.display = "none";
-                DOM.artLinkContainer.style.display = "block";
-            }
-            render();
-        });
-    });
 
-    // 4. Configurar Exibição do Arquivo Selecionado
-    DOM.artFile.addEventListener("change", (e) => {
-        const file = e.target.files[0];
-        if (file) {
-            DOM.artFileNameDisplay.textContent = `✅ Selecionado: ${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)`;
-            DOM.artFileNameDisplay.classList.add("active");
-        } else {
-            DOM.artFileNameDisplay.textContent = "Nenhum arquivo selecionado";
-            DOM.artFileNameDisplay.classList.remove("active");
-        }
-        render();
-    });
 
     // 5. Configurar Máscara para o Telefone (WhatsApp) do usuário
     DOM.userPhone.addEventListener("input", (e) => {
@@ -420,9 +391,6 @@ function handleOrderSubmit(e) {
 
     const name = DOM.userName.value.trim();
     const phone = DOM.userPhone.value.trim();
-    const artSourceRadio = document.querySelector('input[name="artSource"]:checked');
-    const artSource = artSourceRadio ? artSourceRadio.value : "file";
-    const file = DOM.artFile.files[0];
     const link = DOM.artLink.value.trim();
 
     let isValid = true;
@@ -439,15 +407,6 @@ function handleOrderSubmit(e) {
         DOM.userPhone.classList.add("input-error");
         if (isValid) {
             DOM.userPhone.focus();
-        }
-        isValid = false;
-    }
-
-    // Validar Link se selecionado
-    if (artSource === "link" && !link) {
-        DOM.artLink.classList.add("input-error");
-        if (isValid) {
-            DOM.artLink.focus();
         }
         isValid = false;
     }
@@ -482,14 +441,10 @@ function handleOrderSubmit(e) {
 
     // Texto do Envio da Arte
     let artText = "";
-    if (artSource === "file") {
-        if (file) {
-            artText = `Arquivo: ${file.name} (Enviado em anexo por e-mail)`;
-        } else {
-            artText = `Enviarei o arquivo de imagem/PDF no chat do WhatsApp`;
-        }
-    } else {
+    if (link) {
         artText = `Link da arte (Canva/Drive): ${link}`;
+    } else {
+        artText = `Enviarei o arquivo de imagem/PDF no chat do WhatsApp`;
     }
 
     // Função auxiliar para disparar o WhatsApp

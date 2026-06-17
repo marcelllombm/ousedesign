@@ -1822,3 +1822,29 @@
         height: 9px !important;
     }
 }
+
+/* Quadro de Aviso de Envio de Arquivos via WhatsApp */
+.art-whatsapp-notice {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    background: #fdf6ee;
+    border: 1px solid #f3d9be;
+    border-radius: var(--radius-md);
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.art-whatsapp-notice .notice-icon {
+    font-size: 1.8rem;
+    flex-shrink: 0;
+}
+
+.art-whatsapp-notice .notice-text {
+    font-size: 0.85rem;
+    line-height: 1.4;
+    color: #5c3e21;
+    font-weight: 500;
+    margin: 0;
+}

@@ -334,31 +334,15 @@
                                 </div>
 
                                 <div class="form-group">
-                                    <label class="form-label-bold">Como deseja enviar sua arte?</label>
-                                    <div class="art-toggle-grid">
-                                        <label class="chip-option">
-                                            <input type="radio" name="artSource" value="file" checked />
-                                            <span class="chip-option__label">📁 Enviar Arquivo</span>
-                                        </label>
-                                        <label class="chip-option">
-                                            <input type="radio" name="artSource" value="link" />
-                                            <span class="chip-option__label">🔗 Link Canva / Drive</span>
-                                        </label>
+                                    <!-- Caixa de Aviso para envio de arquivos -->
+                                    <div class="art-whatsapp-notice">
+                                        <span class="notice-icon">📲</span>
+                                        <p class="notice-text">Envie seu arquivo PNG, JPG e PDF pelo WhatsApp após a confirmação do pix.</p>
                                     </div>
 
-                                    <!-- Campo para upload de arquivo -->
-                                    <div class="art-upload-box" id="artFileContainer">
-                                        <label for="artFile" class="art-upload-trigger">
-                                            <span class="art-upload-icon">📤</span>
-                                            <span class="art-upload-title">Escolher arquivo (PNG, JPG, PDF)</span>
-                                            <span class="art-upload-subtitle">Tamanho máximo de 15MB</span>
-                                        </label>
-                                        <input type="file" id="artFile" name="attachment" class="art-file-input" accept=".png,.jpg,.jpeg,.pdf" />
-                                        <div id="artFileNameDisplay" class="art-file-name">Nenhum arquivo selecionado</div>
-                                    </div>
-
-                                    <!-- Campo para link do Canva ou Drive -->
-                                    <div class="art-link-box" id="artLinkContainer" style="display: none;">
+                                    <!-- Campo para link do Canva ou Drive (Opcional e Sempre Visível) -->
+                                    <div class="art-link-box" id="artLinkContainer">
+                                        <label for="artLink" class="form-label-bold" style="margin-top: 15px;">Link do Canva ou Drive (Opcional)</label>
                                         <input type="url" id="artLink" name="artLink" class="form-input-text" placeholder="Cole o link do Canva ou Drive aqui" />
                                         <span class="art-input-tip">Certifique-se de que o link esteja público para edição ou visualização.</span>
                                     </div>
