@@ -14,7 +14,7 @@ const CONFIG_DATA = {
         finishes: [
             { id: "redondo", name: "Redondo", icon: "⭕", desc: "Corte circular perfeito, ideal para logotipos redondos." },
             { id: "quadrado", name: "Quadrado", icon: "⬜", desc: "Corte reto com cantos levemente arredondados." },
-            { id: "especial", name: "Corte Especial", icon: "⭐", desc: "Recorte personalizado ondulado, seguindo o contorno da arte." }
+            { id: "especial", name: "Corte Especial", icon: "⭐", desc: "Recorte personalizado, seguindo o contorno da arte." }
         ],
         prices: {
             "3x3": { 100: 26.00, 300: 39.00, 500: 52.00, 1000: 65.00 },
@@ -40,15 +40,15 @@ const CONFIG_DATA = {
             { id: "formato2", name: "Formato 2", icon: `<svg viewBox="0 0 24 24" style="width: 28px; height: 28px; fill: #f25a24; stroke: #48168f; stroke-width: 1.5; display: inline-block; vertical-align: middle;"><rect x="8" y="3" width="8" height="18" rx="2"/></svg>`, desc: "Retangular reto clássico, ideal para sacolas e caixas." }
         ],
         prices: {
-            "3x6": { 100: 45.00, 300: 85.00, 500: 120.00, 1000: 190.00 },
-            "4x9": { 100: 60.00, 300: 120.00, 500: 170.00, 1000: 280.00 },
-            "4x10": { 100: 65.00, 300: 130.00, 500: 180.00, 1000: 300.00 },
-            "4x12": { 100: 75.00, 300: 150.00, 500: 210.00, 1000: 350.00 },
-            "4x14": { 100: 85.00, 300: 170.00, 500: 240.00, 1000: 400.00 },
-            "4x15": { 100: 90.00, 300: 180.00, 500: 255.00, 1000: 425.00 }
+            "3x6": { 100: 30.00, 300: 45.00, 500: 65.00, 1000: 115.00 },
+            "4x9": { 100: 45.00, 300: 73.00, 500: 110.00, 1000: 203.00 },
+            "4x10": { 100: 45.00, 300: 73.00, 500: 120.00, 1000: 235.00 },
+            "4x12": { 100: 50.00, 300: 93.00, 500: 142.00, 1000: 275.00 },
+            "4x14": { 100: 57.00, 300: 105.00, 500: 158.00, 1000: 311.00 },
+            "4x15": { 100: 60.00, 300: 115.00, 500: 170.00, 1000: 335.00 }
         },
         multiplier: {
-            formato1: 1.10, // 10% extra pelo corte de lacre de segurança
+            formato1: 1.06, // 6% extra pelo corte de lacre de segurança
             formato2: 1.0
         }
     },
@@ -60,8 +60,8 @@ const CONFIG_DATA = {
             { id: "modelo2", name: "Modelo 2", icon: `<svg viewBox="0 0 100 100" style="width: 28px; height: 28px; fill: #f25a24; stroke: #48168f; stroke-width: 5; display: inline-block; vertical-align: middle;"><path d="M 30.4,55 A 28,28 0 1,1 69.6,55 L 85,55 A 5,5 0 0,1 90,60 L 90,90 A 5,5 0 0,1 85,95 L 15,95 A 5,5 0 0,1 10,90 L 10,60 A 5,5 0 0,1 15,55 Z" /><line x1="25" y1="68" x2="75" y2="68" stroke="#ffffff" stroke-width="4" stroke-linecap="round" /><line x1="25" y1="82" x2="75" y2="82" stroke="#ffffff" stroke-width="4" stroke-linecap="round" /></svg>`, desc: "Cabeçalho circular liso e corpo retangular com campos." }
         ],
         prices: {
-            "3x4": { 100: 45.00, 300: 80.00, 500: 110.00, 1000: 170.00 },
-            "4x5": { 100: 55.00, 300: 100.00, 500: 135.00, 1000: 210.00 }
+            "3x4": { 100: 25.00, 300: 37.00, 500: 54.00, 1000: 80.00 },
+            "4x5": { 100: 30.00, 300: 45.00, 500: 65.00, 1000: 117.00 }
         },
         multiplier: {
             modelo1: 1.0,
@@ -75,11 +75,11 @@ const CONFIG_DATA = {
             { id: "padrao", name: "Retangular", icon: "🍱", desc: "Corte retangular com cantos arredondados ideal para tampas." }
         ],
         prices: {
-            "12x8": { 100: 130.00, 300: 270.00, 500: 385.00, 1000: 640.00 },
-            "10x6": { 100: 95.00, 300: 195.00, 500: 275.00, 1000: 450.00 },
-            "10x7": { 100: 105.00, 300: 215.00, 500: 305.00, 1000: 500.00 },
-            "7x5": { 100: 65.00, 300: 130.00, 500: 180.00, 1000: 290.00 },
-            "8x6": { 100: 80.00, 300: 160.00, 500: 225.00, 1000: 365.00 }
+            "12x8": { 100: 70.00, 300: 183.00, 500: 295.00, 1000: 585.00 },
+            "10x6": { 100: 63.00, 300: 115.00, 500: 183.00, 1000: 355.00 },
+            "10x7": { 100: 63.00, 300: 134.00, 500: 215.00, 1000: 385.00 },
+            "7x5": { 100: 45.00, 300: 70.00, 500: 115.00, 1000: 218.00 },
+            "8x6": { 100: 50.00, 300: 95.00, 500: 151.00, 1000: 292.00 }
         },
         multiplier: {
             padrao: 1.0
