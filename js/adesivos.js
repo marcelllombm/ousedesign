@@ -520,19 +520,8 @@ Podemos dar andamento no meu pedido?`;
         window.open(wpUrl, "_blank");
     };
 
-    // Submeter formulário nativamente usando o target hidden iframe
-    if (DOM.adesivosForm) {
-        try {
-            DOM.adesivosForm.submit();
-        } catch (e) {
-            console.error("Form submit error", e);
-        }
-    }
-
-    // Aguarda um pequeno delay para a transmissão e redireciona para o WhatsApp
-    setTimeout(() => {
-        openWhatsApp();
-    }, 2000);
+    // Dispara o redirecionamento ao WhatsApp de forma imediata
+    openWhatsApp();
 }
 
 // ============================================

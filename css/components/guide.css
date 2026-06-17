@@ -1,0 +1,455 @@
+/* =====================================================
+   COMPONENTS/GUIDE - Guia Interativo & FAQ
+   Mobile First Approach
+   ===================================================== */
+
+.sticker-guide-section {
+    padding: 60px 0;
+    background-color: var(--bg-color);
+}
+
+.guide-block {
+    background: var(--text-white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    padding: 30px;
+    margin-bottom: 40px;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.guide-block:hover {
+    box-shadow: var(--shadow-md);
+}
+
+.guide-title-main {
+    font-size: 1.8rem;
+    color: var(--color-navy);
+    margin-bottom: 30px;
+    text-align: center;
+    position: relative;
+}
+
+.guide-title-main::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: var(--color-orange);
+    margin: 10px auto 0;
+    border-radius: 2px;
+}
+
+.guide-section-title {
+    font-size: 1.35rem;
+    color: var(--color-navy);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 2px solid rgba(0, 0, 0, 0.05);
+    padding-bottom: 10px;
+}
+
+/* =====================================================
+   1. COMPARAÇÃO DE TAMANHOS & GUIA 3x3
+   ===================================================== */
+.sizes-showcase {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+}
+
+@media (min-width: 768px) {
+    .sizes-showcase {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.size-comparison-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #fafbfa;
+    border-radius: var(--radius-md);
+    padding: 24px;
+    border: 1px dashed rgba(0, 0, 0, 0.1);
+}
+
+.size-circles-flex {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 20px;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.comparison-circle-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    flex: 1 1 80px;
+}
+
+.circle-visual {
+    background: #e88d67;
+    border-radius: 50%;
+    border: 1px dashed var(--color-navy);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.75rem;
+    position: relative;
+    transition: transform var(--transition-fast);
+}
+
+.circle-visual:hover {
+    transform: scale(1.08);
+}
+
+/* Tamanhos proporcionais em pixels */
+.circle-visual.size-3x3 { width: 45px; height: 45px; }
+.circle-visual.size-4x4 { width: 60px; height: 60px; }
+.circle-visual.size-5x5 { width: 75px; height: 75px; }
+.circle-visual.size-6x6 { width: 90px; height: 90px; }
+.circle-visual.size-7x7 { width: 105px; height: 105px; }
+
+.circle-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--color-navy);
+    text-align: center;
+}
+
+.circle-coin-tip {
+    font-size: 0.65rem;
+    color: var(--text-light);
+    font-style: italic;
+    margin-top: -4px;
+}
+
+/* Checklist do Guia 3x3 cm */
+.guide-dos-donts {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+@media (min-width: 480px) {
+    .guide-dos-donts {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.list-box {
+    padding: 20px;
+    border-radius: var(--radius-md);
+    height: 100%;
+}
+
+.list-box--avoid {
+    background-color: rgba(226, 92, 92, 0.05);
+    border: 1px solid rgba(226, 92, 92, 0.15);
+}
+
+.list-box--include {
+    background-color: rgba(37, 211, 102, 0.05);
+    border: 1px solid rgba(37, 211, 102, 0.15);
+}
+
+.list-box-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.list-box--avoid .list-box-title { color: #d94e4e; }
+.list-box--include .list-box-title { color: #1e8743; }
+
+.guide-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.guide-list-item {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    line-height: 1.4;
+}
+
+.guide-list-item::before {
+    content: "•";
+    font-size: 1.1rem;
+    line-height: 1;
+}
+
+.list-box--avoid .guide-list-item::before { color: #d94e4e; }
+.list-box--include .guide-list-item::before { color: #1e8743; }
+
+.tip-box-3x3 {
+    margin-top: 15px;
+    padding: 12px;
+    background: #fafbfa;
+    border-left: 3px solid var(--color-blue);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    line-height: 1.4;
+}
+
+/* =====================================================
+   2. ENVIO DE ARTE & FORMATOS DE CORTE
+   ===================================================== */
+.art-guide-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+}
+
+@media (min-width: 768px) {
+    .art-guide-grid {
+        grid-template-columns: 1.1fr 0.9fr;
+    }
+}
+
+.formats-container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.format-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    background: #fafbfa;
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.format-icon {
+    font-size: 2rem;
+    width: 50px;
+    height: 50px;
+    background: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-sm);
+    flex-shrink: 0;
+}
+
+.format-details-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.format-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--color-navy);
+}
+
+.format-desc {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    line-height: 1.3;
+}
+
+/* Caixa Instruções do Canva */
+.canva-guide-card {
+    background: linear-gradient(135deg, rgba(74, 144, 226, 0.05) 0%, rgba(123, 31, 162, 0.05) 100%);
+    border: 1px solid rgba(74, 144, 226, 0.15);
+    border-radius: var(--radius-md);
+    padding: 24px;
+    height: 100%;
+}
+
+.canva-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--color-navy);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.canva-steps {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.canva-step-item {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    line-height: 1.4;
+}
+
+.canva-step-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    background: var(--color-blue);
+    color: #ffffff;
+    border-radius: 50%;
+    font-size: 0.75rem;
+    font-weight: 800;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+/* Formatos de Corte Grid */
+.corte-formats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 24px;
+}
+
+@media (min-width: 480px) {
+    .corte-formats-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (min-width: 768px) {
+    .corte-formats-grid {
+        grid-template-columns: repeat(5, 1fr);
+    }
+}
+
+.corte-format-card {
+    background: #fafbfa;
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    border-radius: var(--radius-sm);
+    padding: 15px 10px;
+    text-align: center;
+    transition: transform var(--transition-fast), border-color var(--transition-fast);
+}
+
+.corte-format-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-orange);
+}
+
+.corte-format-icon {
+    font-size: 1.5rem;
+    margin-bottom: 6px;
+    display: block;
+}
+
+.corte-format-title {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--color-navy);
+}
+
+.corte-format-desc {
+    font-size: 0.68rem;
+    color: var(--text-light);
+    margin-top: 4px;
+    line-height: 1.2;
+}
+
+/* =====================================================
+   3. ACORDEÃO DE PERGUNTAS FREQUENTES (FAQ)
+   ===================================================== */
+.faq-accordion-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.faq-details {
+    background: #fafbfa;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    transition: all var(--transition-base);
+}
+
+.faq-details[open] {
+    background: var(--text-white);
+    border-color: rgba(74, 144, 226, 0.2);
+    box-shadow: 0 4px 15px rgba(74, 144, 226, 0.05);
+}
+
+.faq-summary {
+    padding: 20px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--color-navy);
+    cursor: pointer;
+    list-style: none;
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    user-select: none;
+    transition: background var(--transition-fast);
+}
+
+.faq-summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-summary:hover {
+    background: rgba(0, 0, 0, 0.02);
+}
+
+.faq-summary-chevron {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    transition: transform var(--transition-base);
+}
+
+.faq-details[open] .faq-summary-chevron {
+    transform: rotate(180deg);
+    color: var(--color-blue);
+}
+
+.faq-content {
+    padding: 0 20px 20px 20px;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    border-top: 1px solid rgba(0, 0, 0, 0.03);
+    animation: slideDown 0.3s ease-out forwards;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

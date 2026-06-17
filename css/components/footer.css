@@ -660,3 +660,35 @@
         padding: 50px 45px;
     }
 }
+
+/* =====================================================
+   HORÁRIO DE ATENDIMENTO NO RODAPÉ
+   ===================================================== */
+.footer-hours {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 4px;
+}
+
+.footer-hours-title {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.6);
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+
+.footer-hours-detail {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.85);
+    font-weight: 500;
+}
+
+@media (min-width: 1024px) {
+    .footer-hours {
+        align-items: flex-start;
+        text-align: left;
+    }
+}
