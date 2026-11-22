@@ -564,3 +564,65 @@
         padding: 25px;
     }
 }
+/* =====================================================
+   9. AJUSTE - Desktop médio (1440px a 1919px)
+   Sobe e reduz o texto para não ser cortado pela
+   faixa creme do fundo (bg-hero)
+   ===================================================== */
+@media (min-width: 1440px) and (max-width: 1919px) {
+    .hero-content {
+        top: 20%;
+        max-width: 32%;
+    }
+
+    .hero-title {
+        font-size: 3.2rem;
+        margin-bottom: 10px;
+    }
+
+    .hero-subtitle {
+        font-size: 1.1rem;
+    }
+}
+
+/* =====================================================
+   10. AJUSTE - Tablet grande (768px a 1023px)
+   Texto do hero maior
+   ===================================================== */
+@media (min-width: 768px) and (max-width: 1023px) {
+    .hero-title {
+        font-size: 3.4rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1.3rem;
+    }
+}
+
+/* =====================================================
+   11. AJUSTE - Tablet pequeno (600px a 767px)
+   Mantém o texto grande, sem diminuir ao passar de 768px
+   ===================================================== */
+@media (min-width: 600px) and (max-width: 767px) {
+    .hero-title {
+        font-size: 3.4rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1.3rem;
+    }
+}
+
+/* =====================================================
+   12. AJUSTE - Celular (300px a 599px)
+   Texto do hero maior
+   ===================================================== */
+@media (min-width: 300px) and (max-width: 599px) {
+    .hero-title {
+        font-size: 2.8rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1.15rem;
+    }
+}

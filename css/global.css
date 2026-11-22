@@ -173,5 +173,33 @@ a {
 @media (min-width: 1440px) {
     :root {
         --card-scale: calc(3.5 - (var(--scroll-progress) * 2.5));
+
+    }
+}
+
+/* Desktop médio: reduz o card do hero para não cobrir o título */
+@media (min-width: 1440px) and (max-width: 1919px) {
+    :root {
+        --card-scale: calc(2.4 - (var(--scroll-progress) * 1.4));
+    }
+}
+/* Tablet grande (768px a 1023px): card do hero maior */
+@media (min-width: 768px) and (max-width: 1023px) {
+    :root {
+        --card-scale: calc(2.8 - (var(--scroll-progress) * 1.8));
+    }
+}
+
+/* Tablet pequeno (600px a 767px): mantém o card grande, igual ao de 768px+ */
+@media (min-width: 600px) and (max-width: 767px) {
+    :root {
+        --card-scale: calc(3 - (var(--scroll-progress) * 2));
+    }
+}
+
+/* Celular grande (480px a 599px): card maior */
+@media (min-width: 480px) and (max-width: 599px) {
+    :root {
+        --card-scale: calc(2.2 - (var(--scroll-progress) * 1.2));
     }
 }
